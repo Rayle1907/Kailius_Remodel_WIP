@@ -74,7 +74,21 @@ public class PlayerController : MonoBehaviour {
 
     void Start() {
         currentRespawn = FindClosestRespawn();
+        if (GameProgressSave.TryRestoreCheckpoint(this, out Transform savedCheckpoint))
+            currentRespawn = savedCheckpoint;
+        else
+            GameProgressSave.Save(this, currentRespawn);
         if (GauntletRunTracker.Instance != null) GauntletRunTracker.Instance.BindAttemptPlayer(this);
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused) GameProgressSave.Save(this, currentRespawn);
+    }
+
+    private void OnApplicationFocus(bool focused)
+    {
+        if (!focused) GameProgressSave.Save(this, currentRespawn);
     }
 
     void Update() {
@@ -390,6 +404,7 @@ public class PlayerController : MonoBehaviour {
         lastCheckpointTouchedFrame = Time.frameCount;
         bool reachedNextCheckpoint = currentRespawn != checkpoint;
         currentRespawn = checkpoint;
+        GameProgressSave.Save(this, currentRespawn);
         CheckpointTouched?.Invoke(checkpoint);
         if (reachedNextCheckpoint && GauntletRunTracker.Instance != null) {
             GauntletRunTracker.Instance.ReachCheckpoint(checkpoint);

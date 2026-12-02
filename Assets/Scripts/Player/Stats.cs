@@ -274,6 +274,7 @@ public class Stats : MonoBehaviour {
     public void addAttackDamage(int value) {
         this.attackDamage += value;
         PlayerPrefs.SetInt("AttackDamage", attackDamage);
+        PlayerPrefs.Save();
     }
 
     public int getAttackDamage() {
@@ -283,6 +284,7 @@ public class Stats : MonoBehaviour {
     public void addDefense(int value) {
         this.defense += value;
         PlayerPrefs.SetInt("Defense", defense);
+        PlayerPrefs.Save();
     }
 
     private void HandleDeath(string causeOfDeath, int healthBeforeDeath) {

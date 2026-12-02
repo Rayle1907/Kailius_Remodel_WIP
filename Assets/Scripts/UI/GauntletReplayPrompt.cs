@@ -10,8 +10,11 @@ public sealed class GauntletReplayPrompt : MonoBehaviour
     private Action replay;
     private Action dismissed;
     private GameObject previousSelection;
+    [SerializeField] private ConfirmationPopupView authoredPopup;
     private float previousTimeScale;
     private bool closed;
+    private bool sceneOwned;
+    private bool openRequested;
     public static bool BlocksSettings => active != null || dismissedFrame == Time.frameCount;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -30,6 +33,40 @@ public sealed class GauntletReplayPrompt : MonoBehaviour
     public static GauntletReplayPrompt ShowAbandon(Action onConfirm, Action onCancel = null)
     {
         return ShowConfirmation("UI/AbandonPopup", onConfirm, onCancel);
+    }
+
+    public static GauntletReplayPrompt ShowSavedProgressChoice(Action onNewGame, Action onContinue,
+        GauntletReplayPrompt authoredPrompt)
+    {
+        if (authoredPrompt != null && authoredPrompt.TryShowAuthoredChoice(onNewGame, onContinue))
+            return authoredPrompt;
+
+        return null;
+    }
+
+    private bool TryShowAuthoredChoice(Action onNewGame, Action onContinue)
+    {
+        ConfirmationPopupView view = authoredPopup;
+        if (BlocksSettings || view == null || view.ConfirmButton == null ||
+            view.CancelButton == null || GetComponent<Canvas>() == null || EventSystem.current == null)
+            return false;
+
+        closed = false;
+        sceneOwned = true;
+        openRequested = true;
+        replay = onNewGame;
+        dismissed = onContinue;
+        previousSelection = EventSystem.current.currentSelectedGameObject;
+        previousTimeScale = Time.timeScale;
+        active = this;
+
+        ConfigureButtons(view);
+        if (!gameObject.activeSelf) gameObject.SetActive(true);
+        openRequested = false;
+
+        Time.timeScale = 0f;
+        EventSystem.current.SetSelectedGameObject(view.CancelButton.gameObject);
+        return true;
     }
 
     private static GauntletReplayPrompt ShowConfirmation(string prefabPath, Action onConfirm, Action onCancel)
@@ -68,6 +105,11 @@ public sealed class GauntletReplayPrompt : MonoBehaviour
     private Button BuildDialog(Transform parent, ConfirmationPopupView prefab)
     {
         ConfirmationPopupView view = Instantiate(prefab, parent, false);
+        return ConfigureButtons(view);
+    }
+
+    private Button ConfigureButtons(ConfirmationPopupView view)
+    {
         Button replayButton = view.ConfirmButton;
         Button exploreButton = view.CancelButton;
         replayButton.onClick = new Button.ButtonClickedEvent();
@@ -103,10 +145,23 @@ public sealed class GauntletReplayPrompt : MonoBehaviour
         if (closed) return;
         Action action = accept ? replay : dismissed;
         Release();
-        gameObject.SetActive(false);
-        if (Application.isPlaying) Destroy(gameObject);
-        else DestroyImmediate(gameObject);
+        if (sceneOwned)
+        {
+            gameObject.SetActive(false);
+        }
+        else
+        {
+            gameObject.SetActive(false);
+            if (Application.isPlaying) Destroy(gameObject);
+            else DestroyImmediate(gameObject);
+        }
         action?.Invoke();
+    }
+
+    private void OnEnable()
+    {
+        if (Application.isPlaying && authoredPopup != null && !openRequested)
+            gameObject.SetActive(false);
     }
 
     private void Release()

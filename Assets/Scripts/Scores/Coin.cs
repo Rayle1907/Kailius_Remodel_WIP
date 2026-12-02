@@ -10,12 +10,19 @@ public class Coin : MonoBehaviour, IRewardPickup {
 
     [SerializeField] private bool collected;
 
+    private void Start() {
+        if (IsPersistentlyTracked() && GameProgressSave.IsPickupCollected(gameObject, "coin")) {
+            gameObject.SetActive(false);
+        }
+    }
+
     public bool TryCollect(Stats player) {
         if (collected || player == null || !player.isActiveAndEnabled || !player.CanAttack || ScoreManager.instance == null) {
             return false;
         }
 
         collected = true;
+        if (IsPersistentlyTracked()) GameProgressSave.RecordPickupCollected(gameObject, "coin");
         if (bonusLootOwner != null) bonusLootOwner.RecordCollection(coinValue, 0);
         ScoreManager.instance.RecordCoinCollection(this);
         ScoreManager.instance.ChangeScore(scoreValue);
@@ -25,6 +32,8 @@ public class Coin : MonoBehaviour, IRewardPickup {
         Destroy(gameObject);
         return true;
     }
+
+    public bool IsPersistentlyTracked() => bonusLootOwner == null && GetComponentInParent<Chest>(true) == null;
 
     public void OnTriggerEnter2D(Collider2D collision) {
         if (collision.gameObject.CompareTag("Player")) {

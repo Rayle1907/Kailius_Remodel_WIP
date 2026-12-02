@@ -9,6 +9,13 @@ public class Star : MonoBehaviour {
 
     private bool collected;
 
+    private void Start() {
+        if (GameProgressSave.IsPickupCollected(gameObject, "star")) {
+            collected = true;
+            gameObject.SetActive(false);
+        }
+    }
+
     public void OnTriggerEnter2D(Collider2D collision) {
         ScoreManager scoreManager = ScoreManager.instance;
         if (collected || !collision.gameObject.CompareTag("Player") || scoreManager == null) {
@@ -16,6 +23,7 @@ public class Star : MonoBehaviour {
         }
 
         collected = true;
+        GameProgressSave.RecordPickupCollected(gameObject, "star");
         scoreManager.ChangeScore(scoreValue);
         scoreManager.ChangeScoreStar(starValue);
         OneShotAudioPool.Play(sonido, transform.position);

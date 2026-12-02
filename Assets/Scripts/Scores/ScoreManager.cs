@@ -34,11 +34,23 @@ public class ScoreManager : MonoBehaviour {
 
             foreach (Coin coin in root.GetComponentsInChildren<Coin>(true)) {
                 if (coin.GetComponentInParent<Chest>(true) != null) continue;
-                if (placedCoins.Add(coin)) sceneCoinsAvailable++;
+                if (coin.IsPersistentlyTracked()) {
+                    sceneCoinsAvailable++;
+                    if (GameProgressSave.IsPickupCollected(coin.gameObject, "coin")) sceneCoinsCollected++;
+                    else placedCoins.Add(coin);
+                }
             }
             foreach (Gem gem in root.GetComponentsInChildren<Gem>(true)) {
                 if (gem.GetComponentInParent<Chest>(true) != null) continue;
-                if (placedGems.Add(gem)) sceneGemsAvailable++;
+                if (gem.IsPersistentlyTracked()) {
+                    sceneGemsAvailable++;
+                    if (GameProgressSave.IsPickupCollected(gem.gameObject, "gem")) sceneGemsCollected++;
+                    else placedGems.Add(gem);
+                }
+            }
+
+            foreach (Star star in root.GetComponentsInChildren<Star>(true)) {
+                if (GameProgressSave.IsPickupCollected(star.gameObject, "star")) sceneStarCollected = true;
             }
         }
     }
@@ -83,18 +95,21 @@ public class ScoreManager : MonoBehaviour {
         UpdateScoreText();
 
         PlayerPrefs.SetInt("Score", score);
+        PlayerPrefs.Save();
     }
 
     public void ChangeScoreCoin(int coinValue) {
         scoreCoins += coinValue;
         UpdateScoreText();
         PlayerPrefs.SetInt("ScoreCoins", scoreCoins);
+        PlayerPrefs.Save();
     }
 
     public void ChangeScoreGem(int gemValue) {
         scoreGems += gemValue;
         UpdateScoreText();
         PlayerPrefs.SetInt("ScoreGems", scoreGems);
+        PlayerPrefs.Save();
     }
 
     public void ChangeScoreStar(int starsValue) {
@@ -102,6 +117,7 @@ public class ScoreManager : MonoBehaviour {
         scoreStars += starsValue;
         UpdateScoreText();
         PlayerPrefs.SetInt("ScoreStars", scoreStars);
+        PlayerPrefs.Save();
     }
 
     private void UpdateScoreText() {

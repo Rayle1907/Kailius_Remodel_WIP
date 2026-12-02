@@ -7,6 +7,7 @@ public class BTNJugar : MonoBehaviour {
     
     private void OnMouseDown() {
         GauntletProgress.StartNewGame();
+        GameProgressSave.Clear();
         PlayerPrefs.SetInt("AttackDamage", 0);
         PlayerPrefs.SetInt("Defense", 0);
         PlayerPrefs.Save();
