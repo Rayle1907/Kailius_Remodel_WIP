@@ -8,6 +8,7 @@ public sealed class GauntletProgressData
     public int version = 1;
     public List<string> clearedGauntlets = new List<string>();
     public List<string> spentUpgradeSources = new List<string>();
+    public List<GauntletAttemptProgressData> attempts = new List<GauntletAttemptProgressData>();
 
     public bool TrySpendUpgrade(string sourceId)
     {
@@ -15,6 +16,14 @@ public sealed class GauntletProgressData
         spentUpgradeSources.Add(sourceId);
         return true;
     }
+}
+
+[Serializable]
+public sealed class GauntletAttemptProgressData
+{
+    public string sceneName;
+    public string applicationVersion;
+    public List<string> defeatedEnemyPaths = new List<string>();
 }
 
 public static class GauntletProgress
@@ -30,7 +39,11 @@ public static class GauntletProgress
         {
             GauntletProgressData data = JsonUtility.FromJson<GauntletProgressData>(json);
             if (data != null && data.version == 1 && data.clearedGauntlets != null
-                && data.spentUpgradeSources != null) return data;
+                && data.spentUpgradeSources != null)
+            {
+                data.attempts ??= new List<GauntletAttemptProgressData>();
+                return data;
+            }
         }
         catch (ArgumentException)
         {
@@ -77,6 +90,40 @@ public static class GauntletProgress
         if (!data.TrySpendUpgrade(sceneName + ":" + sourceId)) return false;
         Write(data);
         return true;
+    }
+
+    public static List<string> ReadDefeatedEnemyPaths(string sceneName)
+    {
+        if (string.IsNullOrWhiteSpace(sceneName)) return new List<string>();
+        GauntletAttemptProgressData attempt = Read().attempts.Find(entry => entry.sceneName == sceneName);
+        if (attempt == null || attempt.applicationVersion != Application.version || attempt.defeatedEnemyPaths == null)
+            return new List<string>();
+        return new List<string>(attempt.defeatedEnemyPaths);
+    }
+
+    public static void SaveDefeatedEnemyPaths(string sceneName, List<string> defeatedEnemyPaths)
+    {
+        if (string.IsNullOrWhiteSpace(sceneName)) return;
+        GauntletProgressData data = Read();
+        GauntletAttemptProgressData attempt = data.attempts.Find(entry => entry.sceneName == sceneName);
+        if (attempt == null)
+        {
+            attempt = new GauntletAttemptProgressData { sceneName = sceneName };
+            data.attempts.Add(attempt);
+        }
+        attempt.applicationVersion = Application.version;
+        attempt.defeatedEnemyPaths = defeatedEnemyPaths != null
+            ? new List<string>(defeatedEnemyPaths)
+            : new List<string>();
+        Write(data);
+    }
+
+    public static void ClearAttempt(string sceneName)
+    {
+        if (string.IsNullOrWhiteSpace(sceneName)) return;
+        GauntletProgressData data = Read();
+        if (data.attempts.RemoveAll(entry => entry.sceneName == sceneName) == 0) return;
+        Write(data);
     }
 
     public static void StartNewGame()

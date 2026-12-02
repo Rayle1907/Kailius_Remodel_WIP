@@ -195,6 +195,8 @@ public class Portal : MonoBehaviour {
     }
 
     private void LoadDestination(string destination, bool useEntry) {
+        if (GauntletHealthDropRules.IsGauntletScene(gameObject.scene.name))
+            GauntletProgress.ClearAttempt(gameObject.scene.name);
         if (useEntry) {
             returningToEntry = true;
         } else if (!GauntletHealthDropRules.IsGauntletScene(gameObject.scene.name)

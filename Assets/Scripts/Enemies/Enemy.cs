@@ -42,6 +42,16 @@ public class Enemy : MonoBehaviour {
             gauntletRequirements.RecordDefeat(gauntletVisitId);
     }
 
+    public void RestoreDefeated()
+    {
+        isDying = true;
+        health = 0;
+        foreach (Collider2D enemyCollider in GetComponentsInChildren<Collider2D>(true))
+            enemyCollider.enabled = false;
+        enabled = false;
+        gameObject.SetActive(false);
+    }
+
     private void Awake() {
         hurtFlash = GetComponent<SpriteHurtFlash>();
     }

@@ -60,6 +60,8 @@ public class Menu : MonoBehaviour {
         Time.timeScale = 1;
 
         Scene currentScene = SceneManager.GetActiveScene();
+        if (GauntletHealthDropRules.IsGauntletScene(currentScene.name))
+            GauntletProgress.ClearAttempt(currentScene.name);
         GameProgressSave.ClearCheckpoint();
 
         if (GauntletRunTracker.Instance != null) {

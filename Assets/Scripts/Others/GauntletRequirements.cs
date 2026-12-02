@@ -11,6 +11,7 @@ public sealed class GauntletRequirements : MonoBehaviour
         public Enemy Target;
         public int VisitId;
         public string TypeId;
+        public string ObjectPath;
     }
 
     [Serializable]
@@ -92,6 +93,8 @@ public sealed class GauntletRequirements : MonoBehaviour
         quotaTypes.Clear();
         defeatedIds.Clear();
         IsConfigured = true;
+        HashSet<string> savedDefeatedEnemyPaths = new HashSet<string>(
+            GauntletProgress.ReadDefeatedEnemyPaths(gameObject.scene.name), StringComparer.Ordinal);
 
         foreach (GameObject root in gameObject.scene.GetRootGameObjects())
         {
@@ -106,8 +109,19 @@ public sealed class GauntletRequirements : MonoBehaviour
                 }
 
                 int visitId = enemies.Count;
-                enemies.Add(new EnemyRecord { Target = enemy, VisitId = visitId, TypeId = typeId });
+                enemies.Add(new EnemyRecord
+                {
+                    Target = enemy,
+                    VisitId = visitId,
+                    TypeId = typeId,
+                    ObjectPath = GetObjectPath(enemy.transform)
+                });
                 enemy.BindGauntletRequirements(this, visitId);
+                if (savedDefeatedEnemyPaths.Contains(enemies[enemies.Count - 1].ObjectPath))
+                {
+                    defeatedIds.Add(visitId);
+                    enemy.RestoreDefeated();
+                }
 
                 RequiredGauntletEnemy required = enemy.GetComponent<RequiredGauntletEnemy>();
                 if (required == null) continue;
@@ -140,6 +154,8 @@ public sealed class GauntletRequirements : MonoBehaviour
         IsConfigured &= visit.IsConfigured && enemies.Count > 0;
         configured = IsConfigured;
         initialized = true;
+        if (IsConfigured && visit.IsComplete)
+            GauntletProgress.MarkCleared(gameObject.scene.name);
 
         foreach (GameObject root in gameObject.scene.GetRootGameObjects())
         {
@@ -197,6 +213,10 @@ public sealed class GauntletRequirements : MonoBehaviour
     {
         if (visit == null || !visit.RecordDefeat(enemyId)) return;
         defeatedIds.Add(enemyId);
+        List<string> defeatedEnemyPaths = new List<string>();
+        foreach (EnemyRecord enemy in enemies)
+            if (visit.IsDefeated(enemy.VisitId)) defeatedEnemyPaths.Add(enemy.ObjectPath);
+        GauntletProgress.SaveDefeatedEnemyPaths(gameObject.scene.name, defeatedEnemyPaths);
         if (IsConfigured && visit.IsComplete)
             GauntletProgress.MarkCleared(gameObject.scene.name);
         Changed?.Invoke();
@@ -256,5 +276,21 @@ public sealed class GauntletRequirements : MonoBehaviour
         QuotaRecord quota = FindQuota(typeId);
         if (quota == null) return null;
         return quota.Portrait;
+    }
+
+    private static string GetObjectPath(Transform target)
+    {
+        List<int> indices = new List<int>();
+        Transform root = target;
+        while (root.parent != null)
+        {
+            indices.Add(root.GetSiblingIndex());
+            root = root.parent;
+        }
+
+        GameObject[] roots = target.gameObject.scene.GetRootGameObjects();
+        indices.Add(Array.IndexOf(roots, root.gameObject));
+        indices.Reverse();
+        return string.Join(".", indices);
     }
 }

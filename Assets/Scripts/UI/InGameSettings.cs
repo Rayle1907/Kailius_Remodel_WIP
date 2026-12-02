@@ -221,6 +221,7 @@ public sealed class InGameSettings : MonoBehaviour
         {
             GauntletRunTracker.Instance.RecordPostDecisionOutcome(reason);
             GauntletRunTracker.Instance.EndCurrentRun(reason);
+            if (destination != "Menu") GauntletProgress.ClearAttempt(gameObject.scene.name);
         }
         isOpen = false;
         PlayerPrefs.Save();
