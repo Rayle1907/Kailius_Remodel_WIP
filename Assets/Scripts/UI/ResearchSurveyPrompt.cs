@@ -38,6 +38,7 @@ public sealed class ResearchSurveyPrompt : MonoBehaviour
     private bool closed;
     private GameObject leaveConfirmation;
     private Action cancelLeave;
+    private GauntletReplayPrompt invitationPrompt;
 
     public static bool IsOpen => active != null;
 
@@ -46,17 +47,19 @@ public sealed class ResearchSurveyPrompt : MonoBehaviour
 
     private void Update()
     {
-        if (closed || !Input.GetKeyDown(KeyCode.Escape)) return;
+        if (closed || invitationPrompt != null || !Input.GetKeyDown(KeyCode.Escape)) return;
         if (leaveConfirmation != null) cancelLeave?.Invoke();
         else if (questionnaire) ShowLeaveConfirmation();
         else ResolveInvitation(false);
     }
 
-    public static bool Show(ResearchSurveyResponse response, Action onQuit, TMP_FontAsset font)
+    public static bool Show(ResearchSurveyResponse response, Action onQuit, TMP_FontAsset font,
+        bool useAbandonStyle = false)
     {
         if (IsOpen || EventSystem.current == null || font == null) return false;
-        GameObject root = new GameObject("Player Experience Survey", typeof(Canvas),
-            typeof(CanvasScaler), typeof(GraphicRaycaster));
+        GameObject root = useAbandonStyle
+            ? new GameObject("Player Experience Survey")
+            : new GameObject("Player Experience Survey", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         ResearchSurveyPrompt prompt = root.AddComponent<ResearchSurveyPrompt>();
         active = prompt;
         prompt.response = response;
@@ -64,23 +67,59 @@ public sealed class ResearchSurveyPrompt : MonoBehaviour
         prompt.font = font;
         prompt.previousTimeScale = Time.timeScale;
         prompt.previousSelection = EventSystem.current.currentSelectedGameObject;
-        Canvas canvas = root.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 300;
-        MobileDialogLayout.Configure(root);
-        GameObject blocker = new GameObject("Survey Input Blocker", typeof(RectTransform), typeof(Image));
-        blocker.transform.SetParent(root.transform, false);
-        blocker.GetComponent<Image>().color = PanelColor;
-        blocker.AddComponent<MobileSafeAreaFullScreen>();
-        Stretch((RectTransform)blocker.transform, Vector2.zero, Vector2.one);
-        RectTransform safeArea = root.AddComponent<MobileSafeArea>().ContentRoot;
-        RectTransform panel = (RectTransform)new GameObject("Survey Content", typeof(RectTransform)).transform;
-        panel.SetParent(safeArea, false);
-        MobileDialogLayout.Panel(panel, true);
-        prompt.content = panel;
+        if (useAbandonStyle)
+        {
+            prompt.invitationPrompt = GauntletReplayPrompt.ShowSurveyInvitation(
+                () => prompt.ResolveStyledInvitation(true),
+                () => prompt.ResolveStyledInvitation(false));
+            if (prompt.invitationPrompt != null) return true;
+
+            prompt.Release();
+            Destroy(root);
+            return false;
+        }
+
+        prompt.ConfigureSurveyCanvas();
         Time.timeScale = 0f;
         prompt.ShowInvitation();
         return true;
+    }
+
+    private void ConfigureSurveyCanvas()
+    {
+        if (GetComponent<Canvas>() == null) gameObject.AddComponent<Canvas>();
+        if (GetComponent<CanvasScaler>() == null) gameObject.AddComponent<CanvasScaler>();
+        if (GetComponent<GraphicRaycaster>() == null) gameObject.AddComponent<GraphicRaycaster>();
+        Canvas canvas = GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 300;
+        MobileDialogLayout.Configure(gameObject);
+        GameObject blocker = new GameObject("Survey Input Blocker", typeof(RectTransform), typeof(Image));
+        blocker.transform.SetParent(transform, false);
+        blocker.GetComponent<Image>().color = PanelColor;
+        blocker.AddComponent<MobileSafeAreaFullScreen>();
+        Stretch((RectTransform)blocker.transform, Vector2.zero, Vector2.one);
+        RectTransform safeArea = gameObject.AddComponent<MobileSafeArea>().ContentRoot;
+        RectTransform panel = (RectTransform)new GameObject("Survey Content", typeof(RectTransform)).transform;
+        panel.SetParent(safeArea, false);
+        MobileDialogLayout.Panel(panel, true);
+        content = panel;
+    }
+
+    private void ResolveStyledInvitation(bool accepted)
+    {
+        if (closed || questionnaire) return;
+        invitationPrompt = null;
+        ResearchSurvey.ResolveInvitation(response, accepted);
+        if (!accepted)
+        {
+            Close();
+            return;
+        }
+
+        ConfigureSurveyCanvas();
+        Time.timeScale = 0f;
+        ShowQuestionnaire();
     }
 
     private void ShowInvitation()
@@ -182,9 +221,11 @@ public sealed class ResearchSurveyPrompt : MonoBehaviour
             Close();
             return;
         }
-        status.text = ResearchAnalyticsBootstrap.HasAnalyticsConsent
-            ? "Answers could not be queued. Please try submitting again, or leave without submitting."
-            : "Research analytics is off. Answers cannot be submitted; you can leave without submitting.";
+        status.text = !ResearchAnalyticsBootstrap.HasAnalyticsConsent
+            ? "Research analytics is off. Answers cannot be submitted; you can leave without submitting."
+            : !ResearchAnalyticsBootstrap.IsReady
+                ? "The survey service is not ready yet. Please try again, or leave without submitting."
+                : "Answers could not be queued. Please try submitting again, or leave without submitting.";
         submit.interactable = true;
     }
 
@@ -240,7 +281,11 @@ public sealed class ResearchSurveyPrompt : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(previousSelection != null && previousSelection.activeInHierarchy ? previousSelection : null);
     }
 
-    private void OnDisable() => Release();
+    private void OnDisable()
+    {
+        invitationPrompt = null;
+        Release();
+    }
 
     private TMP_Text Text(string name, string value, Vector2 min, Vector2 max, float size, bool scrollable = false)
     {

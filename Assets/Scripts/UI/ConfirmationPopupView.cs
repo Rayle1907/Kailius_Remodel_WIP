@@ -14,6 +14,18 @@ public sealed class ConfirmationPopupView : MonoBehaviour
     public LayeredButton ConfirmButton => confirmButton;
     public LayeredButton CancelButton => cancelButton;
 
+    public bool Configure(string heading, string message, string confirmLabel, string cancelLabel)
+    {
+        if (headingText == null || messageText == null || confirmButton == null || cancelButton == null)
+            return false;
+
+        headingText.text = heading;
+        messageText.text = message;
+        confirmButton.SetLabel(confirmLabel);
+        cancelButton.SetLabel(cancelLabel);
+        return true;
+    }
+
     private void Awake()
     {
         if (!fitTextOnAwake) return;

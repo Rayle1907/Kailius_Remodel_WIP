@@ -35,6 +35,13 @@ public sealed class GauntletReplayPrompt : MonoBehaviour
         return ShowConfirmation("UI/AbandonPopup", onConfirm, onCancel);
     }
 
+    public static GauntletReplayPrompt ShowSurveyInvitation(Action onAnswer, Action onDecline)
+    {
+        return ShowConfiguredConfirmation("UI/AbandonPopup", onAnswer, onDecline,
+            "Survey?", "Would you like to answer a short survey about your experience?",
+            "Answer survey", "No thanks");
+    }
+
     public static GauntletReplayPrompt ShowSavedProgressChoice(Action onNewGame, Action onContinue,
         GauntletReplayPrompt authoredPrompt)
     {
@@ -71,6 +78,18 @@ public sealed class GauntletReplayPrompt : MonoBehaviour
 
     private static GauntletReplayPrompt ShowConfirmation(string prefabPath, Action onConfirm, Action onCancel)
     {
+        return ShowConfirmation(prefabPath, onConfirm, onCancel, null, null, null, null);
+    }
+
+    private static GauntletReplayPrompt ShowConfiguredConfirmation(string prefabPath, Action onConfirm,
+        Action onCancel, string heading, string message, string confirmLabel, string cancelLabel)
+    {
+        return ShowConfirmation(prefabPath, onConfirm, onCancel, heading, message, confirmLabel, cancelLabel);
+    }
+
+    private static GauntletReplayPrompt ShowConfirmation(string prefabPath, Action onConfirm, Action onCancel,
+        string heading, string message, string confirmLabel, string cancelLabel)
+    {
         if (BlocksSettings) return null;
         GameObject prefabRoot = Resources.Load<GameObject>(prefabPath);
         ConfirmationPopupView prefab = prefabRoot != null ? prefabRoot.GetComponent<ConfirmationPopupView>() : null;
@@ -97,9 +116,29 @@ public sealed class GauntletReplayPrompt : MonoBehaviour
         blocker.offsetMin = blocker.offsetMax = Vector2.zero;
         MobileSafeArea safeArea = root.AddComponent<MobileSafeArea>();
         Button exploreButton = prompt.BuildDialog(safeArea.ContentRoot, prefab);
+        if (heading != null && !prompt.ConfigureDialog(prefab, heading, message, confirmLabel, cancelLabel))
+        {
+            prompt.Release();
+            Destroy(root);
+            return null;
+        }
         Time.timeScale = 0f;
         EventSystem.current.SetSelectedGameObject(exploreButton.gameObject);
         return prompt;
+    }
+
+    private bool ConfigureDialog(ConfirmationPopupView prefab, string heading, string message,
+        string confirmLabel, string cancelLabel)
+    {
+        ConfirmationPopupView instance = GetComponentInChildren<ConfirmationPopupView>(true);
+        if (instance == null)
+        {
+            Debug.LogError("Gauntlet confirmation could not find its configured popup instance.");
+            return false;
+        }
+        if (instance.Configure(heading, message, confirmLabel, cancelLabel)) return true;
+        Debug.LogError("Gauntlet confirmation popup is missing its text or button references.", prefab);
+        return false;
     }
 
     private Button BuildDialog(Transform parent, ConfirmationPopupView prefab)

@@ -35,23 +35,25 @@ public sealed class ResearchSurvey : MonoBehaviour
     private void OnApplicationPause(bool paused) => applicationPaused = paused;
 
     public static bool TryShowRunExitInvitation(Action onLeave, TMP_FontAsset font) =>
-        TryShowInvitation(MenuExitMilestone, onLeave, font, true);
+        TryShowInvitation(MenuExitMilestone, onLeave, font, true, false);
 
     public static bool TryShowPortalExitInvitation(Scene scene, Action onContinue, TMP_FontAsset font) =>
         scene.IsValid() && scene == SceneManager.GetActiveScene()
-        && TryShowInvitation(scene.name == "1_1Gauntlet" ? FirstClearMilestone : scene.name, onContinue, font, false);
+        && TryShowInvitation(scene.name == "1_1Gauntlet" ? FirstClearMilestone : scene.name, onContinue, font,
+            false, false);
 
     public static bool TryShowGameQuitInvitation(Action onQuit, TMP_FontAsset font) =>
-        TryShowInvitation(GameQuitMilestone, onQuit, font, false);
+        TryShowInvitation(GameQuitMilestone, onQuit, font, false, false);
 
-    private static bool TryShowInvitation(string milestone, Action onClose, TMP_FontAsset font, bool worldExit)
+    private static bool TryShowInvitation(string milestone, Action onClose, TMP_FontAsset font, bool worldExit,
+        bool useAbandonStyle)
     {
         if (ResearchSurveyPrompt.IsOpen) return false;
-        if (!ResearchAnalyticsBootstrap.HasAnalyticsConsent || !ResearchAnalyticsBootstrap.IsReady
-            || ResearchAnalyticsBootstrap.IsShuttingDown) return false;
+        if (!ResearchAnalyticsBootstrap.HasAnalyticsConsent || ResearchAnalyticsBootstrap.IsShuttingDown)
+            return false;
         GauntletRunTracker tracker = GauntletRunTracker.Instance;
         bool inGauntlet = tracker != null && tracker.IsCurrentSceneGauntlet;
-        if (!worldExit && milestone != GameQuitMilestone && !inGauntlet) return false;
+        if (!worldExit && milestone != GameQuitMilestone && !inGauntlet && !useAbandonStyle) return false;
         string playthroughId = ResearchPlayerState.PlaythroughId;
         if (PlayerPrefs.GetString(SubmittedKey) == playthroughId) return false;
 
@@ -71,7 +73,7 @@ public sealed class ResearchSurvey : MonoBehaviour
             GauntletRunTracker.ExperimentVersion, ResearchPlayerState.PlayerId,
             !worldExit && inGauntlet ? tracker.CurrentRunId : null,
             !worldExit && inGauntlet ? tracker.CurrentGauntletSessionId : null);
-        if (!ResearchSurveyPrompt.Show(response, onClose, font)) return false;
+        if (!ResearchSurveyPrompt.Show(response, onClose, font, useAbandonStyle)) return false;
         activeResponse = response;
         PlayerPrefs.SetString(InvitationHistoryKey, history + "|" + milestone);
         PlayerPrefs.Save();
@@ -83,6 +85,7 @@ public sealed class ResearchSurvey : MonoBehaviour
     {
         if (response == null || response.AnsweredCount == 0
             || !ResearchAnalyticsBootstrap.HasAnalyticsConsent
+            || !ResearchAnalyticsBootstrap.IsReady
             || response.AnalyticsSuppressed
             || PlayerPrefs.GetString(SubmittedKey) == response.PlaythroughId) return false;
         if (!ResearchAnalytics.RecordSurveySubmitted(new SurveySubmittedEvent(response))) return false;
