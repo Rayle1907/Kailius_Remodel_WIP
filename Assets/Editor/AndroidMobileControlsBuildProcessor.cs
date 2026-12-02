@@ -15,8 +15,21 @@ public sealed class AndroidMobileControlsBuildProcessor : IProcessSceneWithRepor
     public void OnProcessScene(Scene scene, BuildReport report)
     {
         if (report == null) return;
+        bool isWebGl = report.summary.platform == BuildTarget.WebGL;
         bool isAndroid = report.summary.platform == BuildTarget.Android;
         bool isIos = report.summary.platform == BuildTarget.iOS;
+        if (isWebGl)
+        {
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                foreach (Transform candidate in root.GetComponentsInChildren<Transform>(true))
+                {
+                    if (candidate.name == "ControllesMobiles")
+                        candidate.gameObject.SetActive(false);
+                }
+            }
+            return;
+        }
         if (!isAndroid && !isIos)
         {
             return;
