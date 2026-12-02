@@ -121,7 +121,7 @@ public class Stats : MonoBehaviour {
     }
 
     private void BindHudDisplays() {
-        if (hearts != null && textDamage != null && textDefense != null) return;
+        if (hearts != null && powers != null && textDamage != null && textDefense != null) return;
 
         foreach (GameObject root in gameObject.scene.GetRootGameObjects()) {
             if (root.name != "Estadisticas" && root.name != "OpenWorldHud") continue;
@@ -132,6 +132,10 @@ public class Stats : MonoBehaviour {
                     hearts = image;
                     break;
                 }
+            }
+
+            if (powers == null) {
+                powers = root.transform.Find("Mobile Safe Area/Stats/Power Frame/Power")?.GetComponent<Image>();
             }
 
             if (textDamage != null && textDefense != null) continue;
