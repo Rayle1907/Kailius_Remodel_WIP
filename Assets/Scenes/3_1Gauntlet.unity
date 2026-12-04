@@ -33651,25 +33651,88 @@ MonoBehaviour:
   targetFailureMin: 0.2
   targetFailureMax: 0.4
   bakedSnapshot:
-    segment_id: 
-    segment_version: 
-    geometry_hash: 
-    scene_name: 
-    start_checkpoint_id: 
-    target_checkpoint_id: 
-    target_kind: 
+    segment_id: 3_1_1
+    segment_version: 1-f0c5a3ad4132
+    geometry_hash: f0c5a3ad41324309612dee30a97ad46d9861db184d783e40241cd1762f7ce610
+    scene_name: 3_1Gauntlet
+    start_checkpoint_id: 'Objects[13]/Respawn[4]'
+    target_checkpoint_id: 'Objects[13]/Respawn (1)[5]'
+    target_kind: checkpoint
     target_cohort: first_attempt_per_player_version
-    scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 0
+    scene_entry: 1
+    has_difficulty_target: 1
+    target_failure_min: 0.2
+    target_failure_max: 0.4
     geometry:
-      start: {x: 0, y: 0, z: 0}
-      target: {x: 0, y: 0, z: 0}
-      platforms: []
+      start: {x: -13.183136, y: -7.2243595, z: -2.7299995}
+      target: {x: 0.35380173, y: 9.9078455, z: -2.7299995}
+      platforms:
+      - object_id: 'Grid[9]/Tilemap[0]/1[0]'
+        kind: TilemapCollider2D
+        shape_hash: 2433990780
+        x: -9
+        y: -7.9999905
+        width: 22.00002
+        height: 1.0000196
+      - object_id: 'Grid[9]/Tilemap[0]/2[1]'
+        kind: TilemapCollider2D
+        shape_hash: 481514009
+        x: -5.5
+        y: -3.99999
+        width: 7.0000196
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/3[2]'
+        kind: TilemapCollider2D
+        shape_hash: 589990239
+        x: 1
+        y: -4.99999
+        width: 2.00002
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/4[3]'
+        kind: TilemapCollider2D
+        shape_hash: 2871045622
+        x: -7
+        y: -0.99999
+        width: 4.0000196
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/5[4]'
+        kind: TilemapCollider2D
+        shape_hash: 2274105481
+        x: 0
+        y: -1
+        width: 2
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/6[5]'
+        kind: TilemapCollider2D
+        shape_hash: 3994961794
+        x: -3
+        y: 2
+        width: 2
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/7[6]'
+        kind: TilemapCollider2D
+        shape_hash: 803593221
+        x: -6.5
+        y: 5.00001
+        width: 5.0000196
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/8[7]'
+        kind: TilemapCollider2D
+        shape_hash: 93265815
+        x: -7.5
+        y: 8.00001
+        width: 3.0000196
+        height: 1.0000196
+      - object_id: 'Grid[9]/Tilemap[0]/9[8]'
+        kind: TilemapCollider2D
+        shape_hash: 798859226
+        x: 0.5
+        y: 9.00001
+        width: 3.00002
+        height: 1.0000196
       hazards: []
-      death_wall_speed: 0
-      death_wall_head_start: 0
+      death_wall_speed: 4
+      death_wall_head_start: 8
 --- !u!1 &346893806
 GameObject:
   m_ObjectHideFlags: 0
@@ -43602,25 +43665,60 @@ MonoBehaviour:
   targetFailureMin: 0.2
   targetFailureMax: 0.4
   bakedSnapshot:
-    segment_id: 
-    segment_version: 
-    geometry_hash: 
-    scene_name: 
-    start_checkpoint_id: 
-    target_checkpoint_id: 
-    target_kind: 
+    segment_id: 3_1_3
+    segment_version: 1-5c901f6b8a2c
+    geometry_hash: 5c901f6b8a2c931a4e649b567a3af4e1d30994a462cf7b2d85c4d02491f10625
+    scene_name: 3_1Gauntlet
+    start_checkpoint_id: 'Objects[13]/Respawn (2)[6]'
+    target_checkpoint_id: 'Objects[13]/GreenPortal[1]'
+    target_kind: exit
     target_cohort: first_attempt_per_player_version
     scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 0
+    has_difficulty_target: 1
+    target_failure_min: 0.2
+    target_failure_max: 0.4
     geometry:
-      start: {x: 0, y: 0, z: 0}
-      target: {x: 0, y: 0, z: 0}
-      platforms: []
+      start: {x: 36.39991, y: 8.713614, z: -2.7299995}
+      target: {x: 73.62686, y: 14.30564, z: 0}
+      platforms:
+      - object_id: 'Grid[9]/Tilemap[0]/26[25]'
+        kind: TilemapCollider2D
+        shape_hash: 10014794
+        x: 37.5
+        y: -7.9999905
+        width: 9.000023
+        height: 4.0000196
+      - object_id: 'Grid[9]/Tilemap[0]/27[26]'
+        kind: TilemapCollider2D
+        shape_hash: 2028144996
+        x: 44.5
+        y: 9.00001
+        width: 7.000023
+        height: 1.0000196
+      - object_id: 'Grid[9]/Tilemap[0]/28[27]'
+        kind: TilemapCollider2D
+        shape_hash: 3293882683
+        x: 26.5
+        y: 10.00001
+        width: 51.000023
+        height: 11.000019
+      - object_id: 'Grid[9]/Tilemap[0]/29[28]'
+        kind: TilemapCollider2D
+        shape_hash: 7979673
+        x: 55.5
+        y: 11.00001
+        width: 7.000023
+        height: 1.0000191
+      - object_id: 'Grid[9]/Tilemap[0]/30[29]'
+        kind: TilemapCollider2D
+        shape_hash: 125012879
+        x: 61
+        y: 12.00001
+        width: 38.00002
+        height: 5.0000196
       hazards: []
-      death_wall_speed: 0
-      death_wall_head_start: 0
+      death_wall_speed: 4
+      death_wall_head_start: 8
 --- !u!4 &780820164 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3133617829513601524, guid: 60faf74147db0a84fbbd8cfaf777665a,
@@ -53790,25 +53888,88 @@ MonoBehaviour:
   targetFailureMin: 0.2
   targetFailureMax: 0.4
   bakedSnapshot:
-    segment_id: 
-    segment_version: 
-    geometry_hash: 
-    scene_name: 
-    start_checkpoint_id: 
-    target_checkpoint_id: 
-    target_kind: 
+    segment_id: 3_1_2
+    segment_version: 1-b6c9c782b2a8
+    geometry_hash: b6c9c782b2a84392341b956f4f4a10b992e081a2d4db69c807b4b4383bfde5e3
+    scene_name: 3_1Gauntlet
+    start_checkpoint_id: 'Objects[13]/Respawn (1)[5]'
+    target_checkpoint_id: 'Objects[13]/Respawn (2)[6]'
+    target_kind: checkpoint
     target_cohort: first_attempt_per_player_version
     scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 0
+    has_difficulty_target: 1
+    target_failure_min: 0.2
+    target_failure_max: 0.4
     geometry:
-      start: {x: 0, y: 0, z: 0}
-      target: {x: 0, y: 0, z: 0}
-      platforms: []
+      start: {x: 0.35380173, y: 9.9078455, z: -2.7299995}
+      target: {x: 36.39991, y: 8.713614, z: -2.7299995}
+      platforms:
+      - object_id: 'Grid[9]/Tilemap[0]/10[9]'
+        kind: TilemapCollider2D
+        shape_hash: 4065614606
+        x: -6.5
+        y: 12.00001
+        width: 3.0000196
+        height: 1.0000191
+      - object_id: 'Grid[9]/Tilemap[0]/11[10]'
+        kind: TilemapCollider2D
+        shape_hash: 227971230
+        x: 4
+        y: 6.00001
+        width: 4.00002
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/12[11]'
+        kind: TilemapCollider2D
+        shape_hash: 1588096969
+        x: 7.5
+        y: 3.00001
+        width: 1.0000196
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/13[12]'
+        kind: TilemapCollider2D
+        shape_hash: 3245749706
+        x: 4.5
+        y: 0
+        width: 3
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/17[16]'
+        kind: TilemapCollider2D
+        shape_hash: 677308875
+        x: 17.5
+        y: 0
+        width: 3
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/18[17]'
+        kind: TilemapCollider2D
+        shape_hash: 1400129652
+        x: 24
+        y: 4
+        width: 4
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/19[18]'
+        kind: TilemapCollider2D
+        shape_hash: 4158985382
+        x: 30
+        y: 6
+        width: 4
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/20[19]'
+        kind: TilemapCollider2D
+        shape_hash: 624628069
+        x: 8
+        y: -3.99999
+        width: 12.000019
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/21[20]'
+        kind: TilemapCollider2D
+        shape_hash: 1813397127
+        x: 35
+        y: 8.00001
+        width: 4.000023
+        height: 1.0000196
       hazards: []
-      death_wall_speed: 0
-      death_wall_head_start: 0
+      death_wall_speed: 4
+      death_wall_head_start: 8
 --- !u!1 &1446283137
 GameObject:
   m_ObjectHideFlags: 0
@@ -57765,25 +57926,123 @@ MonoBehaviour:
   targetFailureMin: 0.2
   targetFailureMax: 0.4
   bakedSnapshot:
-    segment_id: 
-    segment_version: 
-    geometry_hash: 
-    scene_name: 
-    start_checkpoint_id: 
-    target_checkpoint_id: 
-    target_kind: 
+    segment_id: 3_1_2HARD
+    segment_version: 1-f07882c37e27
+    geometry_hash: f07882c37e27abe1055e32df8046300d7b55a38becfa4915391e8696151d128e
+    scene_name: 3_1Gauntlet
+    start_checkpoint_id: 'Objects[13]/Respawn (1)[5]'
+    target_checkpoint_id: 'Objects[13]/Respawn (2)[6]'
+    target_kind: checkpoint
     target_cohort: first_attempt_per_player_version
     scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 0
+    has_difficulty_target: 1
+    target_failure_min: 0.2
+    target_failure_max: 0.4
     geometry:
-      start: {x: 0, y: 0, z: 0}
-      target: {x: 0, y: 0, z: 0}
-      platforms: []
+      start: {x: 0.35380173, y: 9.9078455, z: -2.7299995}
+      target: {x: 36.39991, y: 8.713614, z: -2.7299995}
+      platforms:
+      - object_id: 'Grid[9]/Tilemap[0]/10[9]'
+        kind: TilemapCollider2D
+        shape_hash: 4065614606
+        x: -6.5
+        y: 12.00001
+        width: 3.0000196
+        height: 1.0000191
+      - object_id: 'Grid[9]/Tilemap[0]/11[10]'
+        kind: TilemapCollider2D
+        shape_hash: 227971230
+        x: 4
+        y: 6.00001
+        width: 4.00002
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/12[11]'
+        kind: TilemapCollider2D
+        shape_hash: 1588096969
+        x: 7.5
+        y: 3.00001
+        width: 1.0000196
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/13[12]'
+        kind: TilemapCollider2D
+        shape_hash: 3245749706
+        x: 4.5
+        y: 0
+        width: 3
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/14[13]'
+        kind: TilemapCollider2D
+        shape_hash: 3218654067
+        x: 17.5
+        y: -6
+        width: 3
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/15[14]'
+        kind: TilemapCollider2D
+        shape_hash: 2190518994
+        x: 23
+        y: -8
+        width: 4
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/16[15]'
+        kind: TilemapCollider2D
+        shape_hash: 1625400575
+        x: 29
+        y: -11
+        width: 4
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/20[19]'
+        kind: TilemapCollider2D
+        shape_hash: 624628069
+        x: 8
+        y: -3.99999
+        width: 12.000019
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/21[20]'
+        kind: TilemapCollider2D
+        shape_hash: 1813397127
+        x: 35
+        y: 8.00001
+        width: 4.000023
+        height: 1.0000196
+      - object_id: 'Grid[9]/Tilemap[0]/22[21]'
+        kind: TilemapCollider2D
+        shape_hash: 2221213264
+        x: 38
+        y: 7.00001
+        width: 2.000023
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/23[22]'
+        kind: TilemapCollider2D
+        shape_hash: 2640319949
+        x: 40.5
+        y: 4.00001
+        width: 3.000023
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/24[23]'
+        kind: TilemapCollider2D
+        shape_hash: 2242941145
+        x: 37.5
+        y: 0.00001001358
+        width: 3.000023
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/25[24]'
+        kind: TilemapCollider2D
+        shape_hash: 178719406
+        x: 40.5
+        y: -3.99999
+        width: 3.000023
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/26[25]'
+        kind: TilemapCollider2D
+        shape_hash: 10014794
+        x: 37.5
+        y: -7.9999905
+        width: 9.000023
+        height: 4.0000196
       hazards: []
-      death_wall_speed: 0
-      death_wall_head_start: 0
+      death_wall_speed: 4
+      death_wall_head_start: 8
 --- !u!1 &1986522585
 GameObject:
   m_ObjectHideFlags: 0
@@ -59287,25 +59546,88 @@ MonoBehaviour:
   targetFailureMin: 0.2
   targetFailureMax: 0.4
   bakedSnapshot:
-    segment_id: 
-    segment_version: 
-    geometry_hash: 
-    scene_name: 
-    start_checkpoint_id: 
-    target_checkpoint_id: 
-    target_kind: 
+    segment_id: 3_1_3HARD
+    segment_version: 1-4ee1f5eb6729
+    geometry_hash: 4ee1f5eb67298bb34ffb83bc9aa54b982b412055e6d7bf21c1310a698d8a9d9d
+    scene_name: 3_1Gauntlet
+    start_checkpoint_id: 'Objects[13]/Respawn (2)[6]'
+    target_checkpoint_id: 'Objects[13]/GreenPortal[1]'
+    target_kind: exit
     target_cohort: first_attempt_per_player_version
     scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 0
+    has_difficulty_target: 1
+    target_failure_min: 0.2
+    target_failure_max: 0.4
     geometry:
-      start: {x: 0, y: 0, z: 0}
-      target: {x: 0, y: 0, z: 0}
-      platforms: []
+      start: {x: 36.39991, y: 8.713614, z: -2.7299995}
+      target: {x: 73.62686, y: 14.30564, z: 0}
+      platforms:
+      - object_id: 'Grid[9]/Tilemap[0]/22[21]'
+        kind: TilemapCollider2D
+        shape_hash: 2221213264
+        x: 38
+        y: 7.00001
+        width: 2.000023
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/23[22]'
+        kind: TilemapCollider2D
+        shape_hash: 2640319949
+        x: 40.5
+        y: 4.00001
+        width: 3.000023
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/24[23]'
+        kind: TilemapCollider2D
+        shape_hash: 2242941145
+        x: 37.5
+        y: 0.00001001358
+        width: 3.000023
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/25[24]'
+        kind: TilemapCollider2D
+        shape_hash: 178719406
+        x: 40.5
+        y: -3.99999
+        width: 3.000023
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/26[25]'
+        kind: TilemapCollider2D
+        shape_hash: 10014794
+        x: 37.5
+        y: -7.9999905
+        width: 9.000023
+        height: 4.0000196
+      - object_id: 'Grid[9]/Tilemap[0]/27[26]'
+        kind: TilemapCollider2D
+        shape_hash: 2028144996
+        x: 44.5
+        y: 9.00001
+        width: 7.000023
+        height: 1.0000196
+      - object_id: 'Grid[9]/Tilemap[0]/28[27]'
+        kind: TilemapCollider2D
+        shape_hash: 3293882683
+        x: 26.5
+        y: 10.00001
+        width: 51.000023
+        height: 11.000019
+      - object_id: 'Grid[9]/Tilemap[0]/29[28]'
+        kind: TilemapCollider2D
+        shape_hash: 7979673
+        x: 55.5
+        y: 11.00001
+        width: 7.000023
+        height: 1.0000191
+      - object_id: 'Grid[9]/Tilemap[0]/30[29]'
+        kind: TilemapCollider2D
+        shape_hash: 125012879
+        x: 61
+        y: 12.00001
+        width: 38.00002
+        height: 5.0000196
       hazards: []
-      death_wall_speed: 0
-      death_wall_head_start: 0
+      death_wall_speed: 4
+      death_wall_head_start: 8
 --- !u!1 &2070576425
 GameObject:
   m_ObjectHideFlags: 0

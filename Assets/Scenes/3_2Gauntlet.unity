@@ -2858,25 +2858,165 @@ MonoBehaviour:
   targetFailureMin: 0.2
   targetFailureMax: 0.4
   bakedSnapshot:
-    segment_id: 
-    segment_version: 
-    geometry_hash: 
-    scene_name: 
-    start_checkpoint_id: 
-    target_checkpoint_id: 
-    target_kind: 
+    segment_id: 3_2_1HARD
+    segment_version: 1-74b8198a39c8
+    geometry_hash: 74b8198a39c84eba96ad434fef306f94b23f0da6715e0722cb95ebfefab9fa5e
+    scene_name: 3_2Gauntlet
+    start_checkpoint_id: 'Objects[13]/Respawn[1]'
+    target_checkpoint_id: 'Objects[13]/Respawn (2)[3]'
+    target_kind: checkpoint
     target_cohort: first_attempt_per_player_version
-    scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 0
+    scene_entry: 1
+    has_difficulty_target: 1
+    target_failure_min: 0.2
+    target_failure_max: 0.4
     geometry:
-      start: {x: 0, y: 0, z: 0}
-      target: {x: 0, y: 0, z: 0}
-      platforms: []
-      hazards: []
-      death_wall_speed: 0
-      death_wall_head_start: 0
+      start: {x: -1.0786705, y: -3.2743587, z: -2.7299995}
+      target: {x: 40.056866, y: -30.97436, z: -2.7299995}
+      platforms:
+      - object_id: 'Grid[9]/Tilemap[0]/1[0]'
+        kind: TilemapCollider2D
+        shape_hash: 4089180809
+        x: -3.9999998
+        y: -3.99999
+        width: 12.000019
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/2[1]'
+        kind: TilemapCollider2D
+        shape_hash: 605682566
+        x: 7
+        y: -12.99999
+        width: 12.000019
+        height: 5.000019
+      - object_id: 'Grid[9]/Tilemap[0]/3[14]'
+        kind: TilemapCollider2D
+        shape_hash: 1543115574
+        x: 10.5
+        y: -12.99999
+        width: 5.0000196
+        height: 5.000019
+      - object_id: 'Grid[9]/Tilemap[0]/4[15]'
+        kind: TilemapCollider2D
+        shape_hash: 2531645682
+        x: 18
+        y: -17.99999
+        width: 12.000019
+        height: 1.0000191
+      - object_id: 'Grid[9]/Tilemap[0]/5[16]'
+        kind: TilemapCollider2D
+        shape_hash: 891789755
+        x: 29.5
+        y: -18
+        width: 5
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/6[17]'
+        kind: TilemapCollider2D
+        shape_hash: 4146538168
+        x: 34.5
+        y: -21
+        width: 9
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/7[18]'
+        kind: TilemapCollider2D
+        shape_hash: 1728231936
+        x: 28
+        y: -25
+        width: 4
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/8[19]'
+        kind: TilemapCollider2D
+        shape_hash: 3916415014
+        x: 36
+        y: -31.999989
+        width: 12.000021
+        height: 2.000021
+      hazards:
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 1[0]'
+        kind: TilemapCollider2D
+        shape_hash: 3434919835
+        x: 15
+        y: -19.53124
+        width: 0.06251907
+        height: 0.9375191
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 3[2]'
+        kind: TilemapCollider2D
+        shape_hash: 1342025557
+        x: 17
+        y: -19.53124
+        width: 0.06251907
+        height: 0.9375191
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 4[3]'
+        kind: TilemapCollider2D
+        shape_hash: 3628546363
+        x: 18
+        y: -19.53124
+        width: 0.06251907
+        height: 0.9375191
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 5[4]'
+        kind: TilemapCollider2D
+        shape_hash: 1246767858
+        x: 19
+        y: -19.53124
+        width: 0.06251907
+        height: 0.9375191
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 6[5]'
+        kind: TilemapCollider2D
+        shape_hash: 2572103182
+        x: 20
+        y: -19.53124
+        width: 0.06251907
+        height: 0.9375191
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 7[6]'
+        kind: TilemapCollider2D
+        shape_hash: 561293003
+        x: 21
+        y: -19.53124
+        width: 0.06251907
+        height: 0.9375191
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 8[7]'
+        kind: TilemapCollider2D
+        shape_hash: 1533366493
+        x: 22
+        y: -19.53124
+        width: 0.06251907
+        height: 0.9375191
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 9[8]'
+        kind: TilemapCollider2D
+        shape_hash: 1119832902
+        x: 23
+        y: -19.53124
+        width: 0.06251907
+        height: 0.9375191
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 10[9]'
+        kind: TilemapCollider2D
+        shape_hash: 3734316794
+        x: 24
+        y: -19.53124
+        width: 0.06251907
+        height: 0.9375191
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 11[10]'
+        kind: TilemapCollider2D
+        shape_hash: 3685902815
+        x: 25
+        y: -19.53124
+        width: 0.06251907
+        height: 0.9375191
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 12[11]'
+        kind: TilemapCollider2D
+        shape_hash: 4153188944
+        x: 26
+        y: -19.53124
+        width: 0.06251907
+        height: 0.9375191
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 13[12]'
+        kind: TilemapCollider2D
+        shape_hash: 3745767083
+        x: 27
+        y: -19.53124
+        width: 0.06251907
+        height: 0.9375191
+      death_wall_speed: 4
+      death_wall_head_start: 8
 --- !u!1001 &183880842
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -88600,25 +88740,74 @@ MonoBehaviour:
   targetFailureMin: 0.2
   targetFailureMax: 0.4
   bakedSnapshot:
-    segment_id: 
-    segment_version: 
-    geometry_hash: 
-    scene_name: 
-    start_checkpoint_id: 
-    target_checkpoint_id: 
-    target_kind: 
+    segment_id: 3_2_3
+    segment_version: 1-23bb0d143e97
+    geometry_hash: 23bb0d143e9728262f5a0ad7878d916f4995f42a174a80c9a288a2e59b94ea52
+    scene_name: 3_2Gauntlet
+    start_checkpoint_id: 'Objects[13]/Respawn (3)[4]'
+    target_checkpoint_id: 'Objects[13]/GreenPortal[9]'
+    target_kind: exit
     target_cohort: first_attempt_per_player_version
     scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 0
+    has_difficulty_target: 1
+    target_failure_min: 0.2
+    target_failure_max: 0.4
     geometry:
-      start: {x: 0, y: 0, z: 0}
-      target: {x: 0, y: 0, z: 0}
-      platforms: []
+      start: {x: 67.13686, y: -4.2343597, z: -2.7299995}
+      target: {x: 95.826866, y: 4.50564, z: 0}
+      platforms:
+      - object_id: 'Grid[9]/Tilemap[0]/22[33]'
+        kind: TilemapCollider2D
+        shape_hash: 1892220362
+        x: 59.5
+        y: -4
+        width: 3
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/23[34]'
+        kind: TilemapCollider2D
+        shape_hash: 3990061264
+        x: 55.5
+        y: -2
+        width: 3
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/24[35]'
+        kind: TilemapCollider2D
+        shape_hash: 3378701403
+        x: 50.5
+        y: 0
+        width: 5
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/26[37]'
+        kind: TilemapCollider2D
+        shape_hash: 4273799052
+        x: 55.5
+        y: 3
+        width: 3
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/27[38]'
+        kind: TilemapCollider2D
+        shape_hash: 703336442
+        x: 59.5
+        y: 5
+        width: 3
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/40[39]'
+        kind: TilemapCollider2D
+        shape_hash: 3031138784
+        x: 82
+        y: 2.00001
+        width: 32.000015
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/25[36]'
+        kind: TilemapCollider2D
+        shape_hash: 2998084618
+        x: 46
+        y: 3
+        width: 4
+        height: 1
       hazards: []
-      death_wall_speed: 0
-      death_wall_head_start: 0
+      death_wall_speed: 4
+      death_wall_head_start: 8
 --- !u!1001 &1206995851
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -93405,25 +93594,158 @@ MonoBehaviour:
   targetFailureMin: 0.2
   targetFailureMax: 0.4
   bakedSnapshot:
-    segment_id: 
-    segment_version: 
-    geometry_hash: 
-    scene_name: 
-    start_checkpoint_id: 
-    target_checkpoint_id: 
-    target_kind: 
+    segment_id: 3_2_2HARD
+    segment_version: 1-afec6e96c802
+    geometry_hash: afec6e96c8026caab08553665add0d2f8939fc08e9c089c152f41e8356e0b765
+    scene_name: 3_2Gauntlet
+    start_checkpoint_id: 'Objects[13]/Respawn (2)[3]'
+    target_checkpoint_id: 'Objects[13]/Respawn (3)[4]'
+    target_kind: checkpoint
     target_cohort: first_attempt_per_player_version
     scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 0
+    has_difficulty_target: 1
+    target_failure_min: 0.2
+    target_failure_max: 0.4
     geometry:
-      start: {x: 0, y: 0, z: 0}
-      target: {x: 0, y: 0, z: 0}
-      platforms: []
-      hazards: []
-      death_wall_speed: 0
-      death_wall_head_start: 0
+      start: {x: 40.056866, y: -30.97436, z: -2.7299995}
+      target: {x: 67.13686, y: -4.2343597, z: -2.7299995}
+      platforms:
+      - object_id: 'Grid[9]/Tilemap[0]/9[20]'
+        kind: TilemapCollider2D
+        shape_hash: 1800552761
+        x: 48
+        y: -29
+        width: 8
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/10[21]'
+        kind: TilemapCollider2D
+        shape_hash: 2838937117
+        x: 59
+        y: -25
+        width: 10
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/11[22]'
+        kind: TilemapCollider2D
+        shape_hash: 2527880976
+        x: 25
+        y: 3
+        width: 4
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/12[23]'
+        kind: TilemapCollider2D
+        shape_hash: 2816619116
+        x: 70
+        y: -21
+        width: 10
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/13[24]'
+        kind: TilemapCollider2D
+        shape_hash: 348764220
+        x: 54.5
+        y: -16
+        width: 15
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/14[25]'
+        kind: TilemapCollider2D
+        shape_hash: 3348859667
+        x: 76.5
+        y: -17.99999
+        width: 3.0000153
+        height: 1.0000191
+      - object_id: 'Grid[9]/Tilemap[0]/15[26]'
+        kind: TilemapCollider2D
+        shape_hash: 2702462224
+        x: 80
+        y: -15.99999
+        width: 6.0000153
+        height: 1.0000191
+      - object_id: 'Grid[9]/Tilemap[0]/16[27]'
+        kind: TilemapCollider2D
+        shape_hash: 2273791625
+        x: 73
+        y: -11
+        width: 6
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/18[29]'
+        kind: TilemapCollider2D
+        shape_hash: 4147067704
+        x: 80
+        y: -7
+        width: 4
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/19[30]'
+        kind: TilemapCollider2D
+        shape_hash: 41469685
+        x: 74
+        y: -3
+        width: 6
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/20[31]'
+        kind: TilemapCollider2D
+        shape_hash: 3193034433
+        x: 53.5
+        y: -5.99999
+        width: 31.00002
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/21[32]'
+        kind: TilemapCollider2D
+        shape_hash: 178393921
+        x: 67
+        y: -4.99999
+        width: 4.0000153
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/17[28]'
+        kind: TilemapCollider2D
+        shape_hash: 2356310107
+        x: 81
+        y: -13
+        width: 2
+        height: 1
+      hazards:
+      - object_id: 'Objects[13]/Hazards[6]/TimedCrystalFlameHazard[0]'
+        kind: BoxCollider2D
+        shape_hash: 2869220025
+        x: 42.436867
+        y: -32.044357
+        width: 0.6500015
+        height: 0.75
+      - object_id: 'Objects[13]/Hazards[6]/TimedCrystalFlameHazard (1)[1]'
+        kind: BoxCollider2D
+        shape_hash: 1871683164
+        x: 43.246864
+        y: -32.01436
+        width: 0.6500015
+        height: 0.75
+      - object_id: 'Objects[13]/Hazards[6]/TimedCrystalFlameHazard (2)[2]'
+        kind: BoxCollider2D
+        shape_hash: 3594961592
+        x: 52.516865
+        y: -29.114359
+        width: 0.6500015
+        height: 0.75
+      - object_id: 'Objects[13]/Hazards[6]/TimedCrystalFlameHazard (3)[6]'
+        kind: BoxCollider2D
+        shape_hash: 3881834737
+        x: 53.326862
+        y: -29.08436
+        width: 0.6500015
+        height: 0.75
+      - object_id: 'Objects[13]/Hazards[6]/TimedCrystalFlameHazard (4)[3]'
+        kind: BoxCollider2D
+        shape_hash: 2512032897
+        x: 64.38686
+        y: -25.054361
+        width: 0.6499939
+        height: 0.75
+      - object_id: 'Objects[13]/Hazards[6]/TimedCrystalFlameHazard (5)[5]'
+        kind: BoxCollider2D
+        shape_hash: 3392227530
+        x: 65.19686
+        y: -25.024363
+        width: 0.6499939
+        height: 0.75
+      death_wall_speed: 4
+      death_wall_head_start: 8
 --- !u!4 &1410639466 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 564732286787305481, guid: 3d3e76480a1bfeb46be9556fa7d6eda1,
@@ -93607,7 +93929,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 67, y: -37, z: 0}
     second:
       serializedVersion: 2
@@ -93617,7 +93939,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 68, y: -37, z: 0}
     second:
       serializedVersion: 2
@@ -93627,7 +93949,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 69, y: -37, z: 0}
     second:
       serializedVersion: 2
@@ -93637,7 +93959,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 70, y: -37, z: 0}
     second:
       serializedVersion: 2
@@ -93647,7 +93969,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 71, y: -37, z: 0}
     second:
       serializedVersion: 2
@@ -93657,7 +93979,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 42, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93667,7 +93989,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 43, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93677,7 +93999,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 44, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93687,7 +94009,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 45, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93697,7 +94019,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 46, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93707,7 +94029,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 47, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93717,7 +94039,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 48, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93727,7 +94049,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 49, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93737,7 +94059,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 50, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93747,7 +94069,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 51, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93757,7 +94079,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 52, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93767,7 +94089,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 53, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93777,7 +94099,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 54, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93787,7 +94109,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 55, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93797,7 +94119,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 56, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93807,7 +94129,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 57, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93817,7 +94139,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 58, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93827,7 +94149,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 59, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93837,7 +94159,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 60, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93847,7 +94169,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 61, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93857,7 +94179,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 62, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93867,7 +94189,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 63, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93877,7 +94199,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 64, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93887,7 +94209,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 65, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93897,7 +94219,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 66, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93907,7 +94229,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 67, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93917,7 +94239,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 68, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93927,7 +94249,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 69, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93937,7 +94259,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 70, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93947,7 +94269,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 71, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93957,7 +94279,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 72, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93967,7 +94289,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 73, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93977,7 +94299,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 74, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93987,7 +94309,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 75, y: -36, z: 0}
     second:
       serializedVersion: 2
@@ -93997,7 +94319,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 41, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94007,7 +94329,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 42, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94017,7 +94339,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 43, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94027,7 +94349,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 44, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94037,7 +94359,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 45, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94047,7 +94369,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 46, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94057,7 +94379,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 47, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94067,7 +94389,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 48, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94077,7 +94399,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 49, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94087,7 +94409,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 50, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94097,7 +94419,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 51, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94107,7 +94429,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 52, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94117,7 +94439,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 53, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94127,7 +94449,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 54, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94137,7 +94459,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 55, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94147,7 +94469,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 56, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94157,7 +94479,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 57, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94167,7 +94489,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 58, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94177,7 +94499,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 59, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94187,7 +94509,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 60, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94197,7 +94519,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 61, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94207,7 +94529,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 62, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94217,7 +94539,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 63, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94227,7 +94549,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 64, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94237,7 +94559,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 65, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94247,7 +94569,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 66, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94257,7 +94579,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 67, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94267,7 +94589,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 68, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94277,7 +94599,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 69, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94287,7 +94609,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 70, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94297,7 +94619,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 71, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94307,7 +94629,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 72, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94317,7 +94639,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 73, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94327,7 +94649,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 74, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94337,7 +94659,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 75, y: -35, z: 0}
     second:
       serializedVersion: 2
@@ -94347,7 +94669,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 41, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94357,7 +94679,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 42, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94367,7 +94689,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 43, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94377,7 +94699,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 44, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94387,7 +94709,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 45, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94397,7 +94719,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 46, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94407,7 +94729,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 47, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94417,7 +94739,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 48, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94427,7 +94749,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 49, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94437,7 +94759,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 50, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94447,7 +94769,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 51, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94457,7 +94779,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 52, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94467,7 +94789,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 53, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94477,7 +94799,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 54, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94487,7 +94809,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 55, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94497,7 +94819,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 56, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94507,7 +94829,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 57, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94517,7 +94839,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 58, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94527,7 +94849,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 59, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94537,7 +94859,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 60, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94547,7 +94869,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 61, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94557,7 +94879,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 62, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94567,7 +94889,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 63, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94577,7 +94899,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 64, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94587,7 +94909,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 65, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94597,7 +94919,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 66, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94607,7 +94929,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 67, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94617,7 +94939,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 68, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94627,7 +94949,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 69, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94637,7 +94959,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 70, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94647,7 +94969,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 71, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94657,7 +94979,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 72, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94667,7 +94989,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 73, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94677,7 +94999,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 74, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94687,7 +95009,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 75, y: -34, z: 0}
     second:
       serializedVersion: 2
@@ -94697,7 +95019,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   m_AnimatedTiles: {}
   m_TileAssetArray:
   - serializedVersion: 2
@@ -101152,25 +101474,109 @@ MonoBehaviour:
   targetFailureMin: 0.2
   targetFailureMax: 0.4
   bakedSnapshot:
-    segment_id: 
-    segment_version: 
-    geometry_hash: 
-    scene_name: 
-    start_checkpoint_id: 
-    target_checkpoint_id: 
-    target_kind: 
+    segment_id: 3_2_2
+    segment_version: 1-d5af96252720
+    geometry_hash: d5af9625272005b604a4fb94465b3f89c9a9d60025156e7b7ece666ea226e409
+    scene_name: 3_2Gauntlet
+    start_checkpoint_id: 'Objects[13]/Respawn (1)[2]'
+    target_checkpoint_id: 'Objects[13]/Respawn (3)[4]'
+    target_kind: checkpoint
     target_cohort: first_attempt_per_player_version
     scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 0
+    has_difficulty_target: 1
+    target_failure_min: 0.2
+    target_failure_max: 0.4
     geometry:
-      start: {x: 0, y: 0, z: 0}
-      target: {x: 0, y: 0, z: 0}
-      platforms: []
-      hazards: []
-      death_wall_speed: 0
-      death_wall_head_start: 0
+      start: {x: 42.806866, y: -11.06436, z: -2.7299995}
+      target: {x: 67.13686, y: -4.2343597, z: -2.7299995}
+      platforms:
+      - object_id: 'Grid[9]/Tilemap[0]/12[23]'
+        kind: TilemapCollider2D
+        shape_hash: 2816619116
+        x: 70
+        y: -21
+        width: 10
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/13[24]'
+        kind: TilemapCollider2D
+        shape_hash: 348764220
+        x: 54.5
+        y: -16
+        width: 15
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/14[25]'
+        kind: TilemapCollider2D
+        shape_hash: 3348859667
+        x: 76.5
+        y: -17.99999
+        width: 3.0000153
+        height: 1.0000191
+      - object_id: 'Grid[9]/Tilemap[0]/15[26]'
+        kind: TilemapCollider2D
+        shape_hash: 2702462224
+        x: 80
+        y: -15.99999
+        width: 6.0000153
+        height: 1.0000191
+      - object_id: 'Grid[9]/Tilemap[0]/16[27]'
+        kind: TilemapCollider2D
+        shape_hash: 2273791625
+        x: 73
+        y: -11
+        width: 6
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/17[28]'
+        kind: TilemapCollider2D
+        shape_hash: 2356310107
+        x: 81
+        y: -13
+        width: 2
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/18[29]'
+        kind: TilemapCollider2D
+        shape_hash: 4147067704
+        x: 80
+        y: -7
+        width: 4
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/19[30]'
+        kind: TilemapCollider2D
+        shape_hash: 41469685
+        x: 74
+        y: -3
+        width: 6
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/20[31]'
+        kind: TilemapCollider2D
+        shape_hash: 3193034433
+        x: 53.5
+        y: -5.99999
+        width: 31.00002
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/21[32]'
+        kind: TilemapCollider2D
+        shape_hash: 178393921
+        x: 67
+        y: -4.99999
+        width: 4.0000153
+        height: 1.00002
+      hazards:
+      - object_id: 'Objects[13]/Hazards[6]/TimedCrystalFlameHazard (4)[3]'
+        kind: BoxCollider2D
+        shape_hash: 2512032897
+        x: 64.38686
+        y: -25.054361
+        width: 0.6499939
+        height: 0.75
+      - object_id: 'Objects[13]/Hazards[6]/TimedCrystalFlameHazard (5)[5]'
+        kind: BoxCollider2D
+        shape_hash: 3392227530
+        x: 65.19686
+        y: -25.024363
+        width: 0.6499939
+        height: 0.75
+      death_wall_speed: 4
+      death_wall_head_start: 8
 --- !u!1001 &1667305360
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -105011,25 +105417,228 @@ MonoBehaviour:
   targetFailureMin: 0.2
   targetFailureMax: 0.4
   bakedSnapshot:
-    segment_id: 
-    segment_version: 
-    geometry_hash: 
-    scene_name: 
-    start_checkpoint_id: 
-    target_checkpoint_id: 
-    target_kind: 
+    segment_id: 3_2_1
+    segment_version: 1-b657e21c3216
+    geometry_hash: b657e21c321688fbd8e51cc9d3e9d0672c775dd2036f9575965842424470a31a
+    scene_name: 3_2Gauntlet
+    start_checkpoint_id: 'Objects[13]/Respawn[1]'
+    target_checkpoint_id: 'Objects[13]/Respawn (1)[2]'
+    target_kind: checkpoint
     target_cohort: first_attempt_per_player_version
-    scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 0
+    scene_entry: 1
+    has_difficulty_target: 1
+    target_failure_min: 0.2
+    target_failure_max: 0.4
     geometry:
-      start: {x: 0, y: 0, z: 0}
-      target: {x: 0, y: 0, z: 0}
-      platforms: []
-      hazards: []
-      death_wall_speed: 0
-      death_wall_head_start: 0
+      start: {x: -1.0786705, y: -3.2743587, z: -2.7299995}
+      target: {x: 42.806866, y: -11.06436, z: -2.7299995}
+      platforms:
+      - object_id: 'Grid[9]/Tilemap[0]/1[0]'
+        kind: TilemapCollider2D
+        shape_hash: 4089180809
+        x: -3.9999998
+        y: -3.99999
+        width: 12.000019
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/2[1]'
+        kind: TilemapCollider2D
+        shape_hash: 605682566
+        x: 7
+        y: -12.99999
+        width: 12.000019
+        height: 5.000019
+      - object_id: 'Grid[9]/Tilemap[0]/28[2]'
+        kind: TilemapCollider2D
+        shape_hash: 2619272699
+        x: 19
+        y: -11.99999
+        width: 12.000019
+        height: 1.0000191
+      - object_id: 'Grid[9]/Tilemap[0]/29[3]'
+        kind: TilemapCollider2D
+        shape_hash: 2978254293
+        x: 27
+        y: -10.99999
+        width: 4.000019
+        height: 1.0000191
+      - object_id: 'Grid[9]/Tilemap[0]/30[4]'
+        kind: TilemapCollider2D
+        shape_hash: 646522
+        x: 15
+        y: -5.9999905
+        width: 16.00002
+        height: 2.0000196
+      - object_id: 'Grid[9]/Tilemap[0]/31[5]'
+        kind: TilemapCollider2D
+        shape_hash: 3225978292
+        x: 16
+        y: -1.99999
+        width: 2.000019
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/32[6]'
+        kind: TilemapCollider2D
+        shape_hash: 220137139
+        x: 19
+        y: 1.00001
+        width: 4.000019
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/33[7]'
+        kind: TilemapCollider2D
+        shape_hash: 2527880976
+        x: 25
+        y: 3
+        width: 4
+        height: 1
+      - object_id: 'Grid[9]/Tilemap[0]/34[8]'
+        kind: TilemapCollider2D
+        shape_hash: 1082141766
+        x: 24
+        y: -1.99999
+        width: 12.000019
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/35[9]'
+        kind: TilemapCollider2D
+        shape_hash: 1532074909
+        x: 31
+        y: 0.00001001358
+        width: 4.000021
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/36[10]'
+        kind: TilemapCollider2D
+        shape_hash: 3147009726
+        x: 36
+        y: -2.99999
+        width: 4.000023
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/37[11]'
+        kind: TilemapCollider2D
+        shape_hash: 3090572509
+        x: 30.5
+        y: -5.99999
+        width: 7.000021
+        height: 1.00002
+      - object_id: 'Grid[9]/Tilemap[0]/38[12]'
+        kind: TilemapCollider2D
+        shape_hash: 255230010
+        x: 35.5
+        y: -8.99999
+        width: 5.000023
+        height: 1.0000191
+      - object_id: 'Grid[9]/Tilemap[0]/39[13]'
+        kind: TilemapCollider2D
+        shape_hash: 3533996100
+        x: 36.5
+        y: -11.99999
+        width: 17.000021
+        height: 1.0000191
+      hazards:
+      - object_id: 'Objects[13]/Hazards[6]/TimedCrystalFlameHazard (7)[8]'
+        kind: BoxCollider2D
+        shape_hash: 2812185450
+        x: 27.591866
+        y: -3.1193588
+        width: 0.75
+        height: 0.6500001
+      - object_id: 'Objects[13]/Hazards[6]/TimedCrystalFlameHazard (8)[4]'
+        kind: BoxCollider2D
+        shape_hash: 3215214631
+        x: 34.176865
+        y: -9.06436
+        width: 0.6500015
+        height: 0.75
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 14[13]'
+        kind: TilemapCollider2D
+        shape_hash: 248937253
+        x: 15
+        y: -3.53124
+        width: 0.06251907
+        height: 0.93752
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 15[14]'
+        kind: TilemapCollider2D
+        shape_hash: 3581337350
+        x: 16
+        y: -3.53124
+        width: 0.06251907
+        height: 0.93752
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 16[15]'
+        kind: TilemapCollider2D
+        shape_hash: 1057048644
+        x: 17
+        y: -3.53124
+        width: 0.06251907
+        height: 0.93752
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 17[16]'
+        kind: TilemapCollider2D
+        shape_hash: 4960399
+        x: 18
+        y: -3.53124
+        width: 0.06251907
+        height: 0.93752
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 18[17]'
+        kind: TilemapCollider2D
+        shape_hash: 1330216741
+        x: 19
+        y: -3.53124
+        width: 0.06251907
+        height: 0.93752
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 19[18]'
+        kind: TilemapCollider2D
+        shape_hash: 2921249227
+        x: 20
+        y: -3.53124
+        width: 0.06251907
+        height: 0.93752
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 20[19]'
+        kind: TilemapCollider2D
+        shape_hash: 1345710662
+        x: 21
+        y: -3.53124
+        width: 0.06251907
+        height: 0.93752
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 21[20]'
+        kind: TilemapCollider2D
+        shape_hash: 2384081616
+        x: 22
+        y: -3.53124
+        width: 0.06251907
+        height: 0.93752
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 22[21]'
+        kind: TilemapCollider2D
+        shape_hash: 3760519203
+        x: 23
+        y: -3.53124
+        width: 0.06251907
+        height: 0.93752
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 23[22]'
+        kind: TilemapCollider2D
+        shape_hash: 4044420693
+        x: 24
+        y: -3.53124
+        width: 0.06251907
+        height: 0.93752
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 24[23]'
+        kind: TilemapCollider2D
+        shape_hash: 1593233818
+        x: 25
+        y: -3.53124
+        width: 0.06251907
+        height: 0.93752
+      - object_id: 'Grid[9]/Hazards[1]/Hazard 25[24]'
+        kind: TilemapCollider2D
+        shape_hash: 2866191128
+        x: 26
+        y: -3.53124
+        width: 0.06251907
+        height: 0.93752
+      - object_id: 'Objects[13]/Hazards[6]/TimedCrystalFlameHazard (8)[4]'
+        kind: BoxCollider2D
+        shape_hash: 3215214631
+        x: 34.176865
+        y: -9.06436
+        width: 0.6500015
+        height: 0.75
+      death_wall_speed: 4
+      death_wall_head_start: 8
 --- !u!1 &1892524911
 GameObject:
   m_ObjectHideFlags: 0

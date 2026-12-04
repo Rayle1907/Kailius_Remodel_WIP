@@ -856,25 +856,144 @@ MonoBehaviour:
   targetFailureMin: 0.2
   targetFailureMax: 0.4
   bakedSnapshot:
-    segment_id: 
-    segment_version: 
-    geometry_hash: 
-    scene_name: 
-    start_checkpoint_id: 
-    target_checkpoint_id: 
-    target_kind: 
+    segment_id: 2_3_3
+    segment_version: 1-0d4c7b59c6e7
+    geometry_hash: 0d4c7b59c6e7d33c4916dad3e208c97517198ec008ed9003309321e48d30a9af
+    scene_name: 2_3Gauntlet
+    start_checkpoint_id: 'Objects[14]/Respawn (2)[6]'
+    target_checkpoint_id: 'Objects[14]/GreenPortal[8]'
+    target_kind: exit
     target_cohort: first_attempt_per_player_version
     scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 0
+    has_difficulty_target: 1
+    target_failure_min: 0.2
+    target_failure_max: 0.4
     geometry:
-      start: {x: 0, y: 0, z: 0}
-      target: {x: 0, y: 0, z: 0}
-      platforms: []
-      hazards: []
-      death_wall_speed: 0
-      death_wall_head_start: 0
+      start: {x: -11.443145, y: 4.782544, z: 0}
+      target: {x: 34.346855, y: -3.1074557, z: 0}
+      platforms:
+      - object_id: 'Grid[10]/Tilemap[0]/18[17]'
+        kind: TilemapCollider2D
+        shape_hash: 2734257317
+        x: -9
+        y: 0.00001001358
+        width: 2.0000196
+        height: 1.00002
+      - object_id: 'Grid[10]/Tilemap[0]/19[18]'
+        kind: TilemapCollider2D
+        shape_hash: 2101569026
+        x: -5.5
+        y: -2.99999
+        width: 3.00002
+        height: 1.00002
+      - object_id: 'Grid[10]/Tilemap[0]/20[19]'
+        kind: TilemapCollider2D
+        shape_hash: 2249815904
+        x: -1.5
+        y: -4.99999
+        width: 3.00002
+        height: 1.00002
+      - object_id: 'Grid[10]/Tilemap[0]/21[20]'
+        kind: TilemapCollider2D
+        shape_hash: 2105647318
+        x: 2.5
+        y: -5.99999
+        width: 3.00002
+        height: 1.00002
+      - object_id: 'Grid[10]/Tilemap[0]/22[21]'
+        kind: TilemapCollider2D
+        shape_hash: 990125542
+        x: 6.5
+        y: -6.9999905
+        width: 3.0000196
+        height: 1.0000196
+      - object_id: 'Grid[10]/Tilemap[0]/23[22]'
+        kind: TilemapCollider2D
+        shape_hash: 2862311810
+        x: 14
+        y: -9.99999
+        width: 8.000019
+        height: 1.0000191
+      - object_id: 'Grid[10]/Tilemap[0]/24[23]'
+        kind: TilemapCollider2D
+        shape_hash: 2661908459
+        x: 15.5
+        y: -6.9999905
+        width: 7.000019
+        height: 1.0000196
+      - object_id: 'Grid[10]/Tilemap[0]/25[24]'
+        kind: TilemapCollider2D
+        shape_hash: 865411240
+        x: 20
+        y: -5.9999943
+        width: 2.000021
+        height: 1.0000157
+      - object_id: 'Grid[10]/Tilemap[0]/26[25]'
+        kind: TilemapCollider2D
+        shape_hash: 2106077552
+        x: 22.499998
+        y: -4.999988
+        width: 3.000019
+        height: 1.0000219
+      - object_id: 'Grid[10]/Tilemap[0]/27[26]'
+        kind: TilemapCollider2D
+        shape_hash: 1821158525
+        x: 29
+        y: -7.9999905
+        width: 4.000019
+        height: 1.0000196
+      - object_id: 'Grid[10]/Tilemap[0]/28[27]'
+        kind: TilemapCollider2D
+        shape_hash: 1060488919
+        x: 30.5
+        y: -9.99999
+        width: 13.000021
+        height: 1.0000191
+      - object_id: 'Grid[10]/Tilemap[0]/29[28]'
+        kind: TilemapCollider2D
+        shape_hash: 1250261404
+        x: 34
+        y: -4.99999
+        width: 4.000021
+        height: 1.00002
+      hazards:
+      - object_id: 'Objects[14]/FlameHazards[10]/TimedCrystalFlameHazard[8]'
+        kind: BoxCollider2D
+        shape_hash: 4272708778
+        x: -3.5131447
+        y: -5.0374556
+        width: 0.6500001
+        height: 0.75
+      - object_id: 'Objects[14]/FlameHazards[10]/TimedCrystalFlameHazard (7)[9]'
+        kind: BoxCollider2D
+        shape_hash: 3814917767
+        x: 0.47685528
+        y: -6.0874557
+        width: 0.65
+        height: 0.75
+      - object_id: 'Objects[14]/FlameHazards[10]/TimedCrystalFlameHazard (8)[10]'
+        kind: BoxCollider2D
+        shape_hash: 1088664465
+        x: 4.4968553
+        y: -7.0874557
+        width: 0.6499996
+        height: 0.75
+      - object_id: 'Objects[14]/FlameHazards[10]/TimedCrystalFlameHazard (9)[11]'
+        kind: BoxCollider2D
+        shape_hash: 1592216094
+        x: 18.536856
+        y: -10.117456
+        width: 0.6500015
+        height: 0.75
+      - object_id: 'Objects[14]/FlameHazards[10]/TimedCrystalFlameHazard (10)[12]'
+        kind: BoxCollider2D
+        shape_hash: 4149551857
+        x: 28.456856
+        y: -8.097456
+        width: 0.6500015
+        height: 0.75
+      death_wall_speed: 4
+      death_wall_head_start: 8
 --- !u!1 &57705332 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2369990289210757357, guid: dbcb10883e4a7dace8e37feda9a42605,
@@ -24435,10 +24554,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5469285553354129130, guid: 847c04dcff0a68cbda7d8a21f29e4fc8,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 133606088}
-    - targetCorrespondingSourceObject: {fileID: 5469285553354129130, guid: 847c04dcff0a68cbda7d8a21f29e4fc8,
-        type: 3}
-      insertIndex: -1
       addedObject: {fileID: 133606089}
   m_SourcePrefab: {fileID: 100100000, guid: 847c04dcff0a68cbda7d8a21f29e4fc8, type: 3}
 --- !u!4 &133606086 stripped
@@ -24453,82 +24568,6 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 133606085}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &133606088
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 133606087}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4605aa6d26d408e9723534a6fc56006, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnalyticsSegmentDefinition
-  segmentId: 2_3Gauntlet_checkpoint_1
-  revision: 1
-  sceneEntry: 0
-  startCheckpoint: {fileID: 133606086}
-  targetCheckpoint: {fileID: 0}
-  targetExit: {fileID: 1891936026}
-  routePlatforms:
-  - {fileID: 1237955651}
-  hazards:
-  - {fileID: 510119869}
-  - {fileID: 981752719}
-  - {fileID: 1819332445}
-  deathWall: {fileID: 1819332444}
-  hasDifficultyTarget: 0
-  targetFailureMin: 0
-  targetFailureMax: 1
-  bakedSnapshot:
-    segment_id: 2_3Gauntlet_checkpoint_1
-    segment_version: 1-3d3b108879e3
-    geometry_hash: 3d3b108879e31aeb5dd143ff369a44f8ef4abfc1ae0d67f5c6128dda48717f47
-    scene_name: 2_3Gauntlet
-    start_checkpoint_id: 'Objects[14]/Respawn (1)[6]'
-    target_checkpoint_id: 'Objects[14]/GreenPortal[7]'
-    target_kind: exit
-    target_cohort: first_attempt_per_player_version
-    scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 1
-    geometry:
-      start: {x: -11.443145, y: 4.782544, z: 0}
-      target: {x: 34.346855, y: -3.1074557, z: 0}
-      platforms:
-      - object_id: 'Grid[10]/Tilemap[0]'
-        kind: TilemapCollider2D
-        shape_hash: 332333644
-        x: 20.999998
-        y: 8.00001
-        width: 134.00002
-        height: 32.00002
-      hazards:
-      - object_id: 'Grid[10]/Hazards[2]'
-        kind: TilemapCollider2D
-        shape_hash: 2402751819
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      - object_id: 'Grid[10]/VoidZone[4]'
-        kind: TilemapCollider2D
-        shape_hash: 1255090583
-        x: 18
-        y: -21
-        width: 68
-        height: 2
-      - object_id: 'Objects[14]/DeathWall[2]'
-        kind: BoxCollider2D
-        shape_hash: 3001051472
-        x: -16.783146
-        y: 40.15931
-        width: 0.5
-        height: 100
-      death_wall_speed: 4
-      death_wall_head_start: 8
 --- !u!114 &133606089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25347,18 +25386,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5469285553354129130, guid: 847c04dcff0a68cbda7d8a21f29e4fc8,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2144940123}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 847c04dcff0a68cbda7d8a21f29e4fc8, type: 3}
---- !u!1 &226853591 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5469285553354129130, guid: 847c04dcff0a68cbda7d8a21f29e4fc8,
-    type: 3}
-  m_PrefabInstance: {fileID: 226853590}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &233030113
 GameObject:
   m_ObjectHideFlags: 0
@@ -25531,25 +25560,88 @@ MonoBehaviour:
   targetFailureMin: 0.2
   targetFailureMax: 0.4
   bakedSnapshot:
-    segment_id: 
-    segment_version: 
-    geometry_hash: 
-    scene_name: 
-    start_checkpoint_id: 
-    target_checkpoint_id: 
-    target_kind: 
+    segment_id: 2_3_2
+    segment_version: 1-e1937910b7c6
+    geometry_hash: e1937910b7c6128f63f602ce90496b5633eb44da8f2c16ea24bc777b3f56891e
+    scene_name: 2_3Gauntlet
+    start_checkpoint_id: 'Objects[14]/Respawn (1)[7]'
+    target_checkpoint_id: 'Objects[14]/Respawn (2)[6]'
+    target_kind: checkpoint
     target_cohort: first_attempt_per_player_version
     scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 0
+    has_difficulty_target: 1
+    target_failure_min: 0.2
+    target_failure_max: 0.4
     geometry:
-      start: {x: 0, y: 0, z: 0}
-      target: {x: 0, y: 0, z: 0}
-      platforms: []
-      hazards: []
-      death_wall_speed: 0
-      death_wall_head_start: 0
+      start: {x: -22.413145, y: -6.297456, z: 0}
+      target: {x: -11.443145, y: 4.782544, z: 0}
+      platforms:
+      - object_id: 'Grid[10]/Tilemap[0]/10[9]'
+        kind: TilemapCollider2D
+        shape_hash: 4148001485
+        x: -18
+        y: -9.99999
+        width: 4.000019
+        height: 1.0000191
+      - object_id: 'Grid[10]/Tilemap[0]/11[10]'
+        kind: TilemapCollider2D
+        shape_hash: 2637532818
+        x: -29.5
+        y: -12.99999
+        width: 5.000021
+        height: 1.0000191
+      - object_id: 'Grid[10]/Tilemap[0]/12[11]'
+        kind: TilemapCollider2D
+        shape_hash: 3199632654
+        x: -21.5
+        y: -13.99999
+        width: 13.000019
+        height: 1.0000191
+      - object_id: 'Grid[10]/Tilemap[0]/13[12]'
+        kind: TilemapCollider2D
+        shape_hash: 2030636320
+        x: -13
+        y: -7.9999905
+        width: 4.000019
+        height: 1.0000196
+      - object_id: 'Grid[10]/Tilemap[0]/14[13]'
+        kind: TilemapCollider2D
+        shape_hash: 4275603318
+        x: 36
+        y: 6.00001
+        width: 104.000015
+        height: 11.00002
+      - object_id: 'Grid[10]/Tilemap[0]/15[14]'
+        kind: TilemapCollider2D
+        shape_hash: 1946273313
+        x: -12
+        y: -0.99999
+        width: 2.000019
+        height: 1.00002
+      - object_id: 'Grid[10]/Tilemap[0]/16[15]'
+        kind: TilemapCollider2D
+        shape_hash: 3602890983
+        x: -15
+        y: 1.00001
+        width: 2.000019
+        height: 1.00002
+      - object_id: 'Grid[10]/Tilemap[0]/17[16]'
+        kind: TilemapCollider2D
+        shape_hash: 468328576
+        x: -11.5
+        y: 4.00001
+        width: 3.000019
+        height: 1.00002
+      hazards:
+      - object_id: 'Objects[14]/FlameHazards[10]/TimedCrystalFlameHazard (11)[7]'
+        kind: BoxCollider2D
+        shape_hash: 3411191276
+        x: -14.493145
+        y: -4.217456
+        width: 0.6499996
+        height: 0.75
+      death_wall_speed: 4
+      death_wall_head_start: 8
 --- !u!1 &323224626
 GameObject:
   m_ObjectHideFlags: 0
@@ -30052,10 +30144,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5469285553354129130, guid: 847c04dcff0a68cbda7d8a21f29e4fc8,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1203870459}
-    - targetCorrespondingSourceObject: {fileID: 5469285553354129130, guid: 847c04dcff0a68cbda7d8a21f29e4fc8,
-        type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1203870460}
   m_SourcePrefab: {fileID: 100100000, guid: 847c04dcff0a68cbda7d8a21f29e4fc8, type: 3}
 --- !u!1 &716325451 stripped
@@ -31864,7 +31952,7 @@ MonoBehaviour:
   revision: 1
   sceneEntry: 1
   startCheckpoint: {fileID: 2144940122}
-  targetCheckpoint: {fileID: 1203870458}
+  targetCheckpoint: {fileID: 133606086}
   targetExit: {fileID: 0}
   routePlatforms:
   - {fileID: 1302772782}
@@ -31889,25 +31977,137 @@ MonoBehaviour:
   targetFailureMin: 0.2
   targetFailureMax: 0.4
   bakedSnapshot:
-    segment_id: 
-    segment_version: 
-    geometry_hash: 
-    scene_name: 
-    start_checkpoint_id: 
-    target_checkpoint_id: 
-    target_kind: 
+    segment_id: 2_3_1
+    segment_version: 1-6eaaa61b0018
+    geometry_hash: 6eaaa61b001805465e5b1ac6944647ae3941698eb66e8dc0d1296194b607a2a9
+    scene_name: 2_3Gauntlet
+    start_checkpoint_id: 'Objects[14]/Respawn[5]'
+    target_checkpoint_id: 'Objects[14]/Respawn (1)[7]'
+    target_kind: checkpoint
     target_cohort: first_attempt_per_player_version
-    scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 0
+    scene_entry: 1
+    has_difficulty_target: 1
+    target_failure_min: 0.2
+    target_failure_max: 0.4
     geometry:
-      start: {x: 0, y: 0, z: 0}
-      target: {x: 0, y: 0, z: 0}
-      platforms: []
-      hazards: []
-      death_wall_speed: 0
-      death_wall_head_start: 0
+      start: {x: -37.693146, y: -21.197456, z: 0}
+      target: {x: -22.413145, y: -6.297456, z: 0}
+      platforms:
+      - object_id: 'Grid[10]/Tilemap[0]/1[0]'
+        kind: TilemapCollider2D
+        shape_hash: 1994305526
+        x: -32
+        y: -21.99999
+        width: 18.000021
+        height: 1.0000191
+      - object_id: 'Grid[10]/Tilemap[0]/2[1]'
+        kind: TilemapCollider2D
+        shape_hash: 1771865687
+        x: -21.5
+        y: -20.99999
+        width: 5.000021
+        height: 1.0000191
+      - object_id: 'Grid[10]/Tilemap[0]/3[2]'
+        kind: TilemapCollider2D
+        shape_hash: 271449452
+        x: -27
+        y: -17.99999
+        width: 2.000019
+        height: 1.0000191
+      - object_id: 'Grid[10]/Tilemap[0]/4[3]'
+        kind: TilemapCollider2D
+        shape_hash: 95962947
+        x: -32.5
+        y: -15.9999895
+        width: 7.000019
+        height: 1.000021
+      - object_id: 'Grid[10]/Tilemap[0]/5[4]'
+        kind: TilemapCollider2D
+        shape_hash: 3436577745
+        x: -38
+        y: -12.999989
+        width: 6.000019
+        height: 3.000021
+      - object_id: 'Grid[10]/Tilemap[0]/6[5]'
+        kind: TilemapCollider2D
+        shape_hash: 936859165
+        x: -36.5
+        y: -10.99999
+        width: 3.000023
+        height: 1.0000191
+      - object_id: 'Grid[10]/Tilemap[0]/7[6]'
+        kind: TilemapCollider2D
+        shape_hash: 4236203151
+        x: -32
+        y: -7.9999905
+        width: 4.000021
+        height: 1.0000196
+      - object_id: 'Grid[10]/Tilemap[0]/8[7]'
+        kind: TilemapCollider2D
+        shape_hash: 101172435
+        x: -27.5
+        y: -9.99999
+        width: 3.000019
+        height: 1.0000191
+      - object_id: 'Grid[10]/Tilemap[0]/9[8]'
+        kind: TilemapCollider2D
+        shape_hash: 3045357772
+        x: -22.5
+        y: -6.9999905
+        width: 5.000019
+        height: 1.0000196
+      hazards:
+      - object_id: 'Objects[14]/FlameHazards[10]/TimedCrystalFlameHazard[0]'
+        kind: BoxCollider2D
+        shape_hash: 2555530840
+        x: -36.49314
+        y: -22.987457
+        width: 0.6500015
+        height: 0.75
+      - object_id: 'Objects[14]/FlameHazards[10]/TimedCrystalFlameHazard (4)[1]'
+        kind: BoxCollider2D
+        shape_hash: 885793286
+        x: -33.583145
+        y: -8.1174555
+        width: 0.6500015
+        height: 0.75
+      - object_id: 'Objects[14]/FlameHazards[10]/TimedCrystalFlameHazard (2)[2]'
+        kind: BoxCollider2D
+        shape_hash: 884088435
+        x: -34.573143
+        y: -17.437456
+        width: 0.6500015
+        height: 0.75
+      - object_id: 'Objects[14]/FlameHazards[10]/TimedCrystalFlameHazard (3)[3]'
+        kind: BoxCollider2D
+        shape_hash: 1432237718
+        x: -30.543144
+        y: -17.417456
+        width: 0.6500015
+        height: 0.75
+      - object_id: 'Objects[14]/FlameHazards[10]/TimedCrystalFlameHazard (1)[5]'
+        kind: BoxCollider2D
+        shape_hash: 12391284
+        x: -34.583145
+        y: -17.477455
+        width: 0.6500015
+        height: 0.75
+      - object_id: 'Objects[14]/FlameHazards[10]/TimedCrystalFlameHazard (5)[6]'
+        kind: BoxCollider2D
+        shape_hash: 3081697849
+        x: -32.443142
+        y: -22.877457
+        width: 0.6500015
+        height: 0.75
+      - object_id: 'Objects[14]/FlameHazards[10]/TimedCrystalFlameHazard (11)[7]'
+        kind: BoxCollider2D
+        shape_hash: 3411191276
+        x: -14.493145
+        y: -4.217456
+        width: 0.6499996
+        height: 0.75
+      death_wall_speed: 4
+      death_wall_head_start: 8
 --- !u!1 &878677392
 GameObject:
   m_ObjectHideFlags: 0
@@ -34937,82 +35137,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 716325450}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1203870459
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 716325451}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4605aa6d26d408e9723534a6fc56006, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnalyticsSegmentDefinition
-  segmentId: 2_3Gauntlet_checkpoint_1
-  revision: 1
-  sceneEntry: 0
-  startCheckpoint: {fileID: 1203870458}
-  targetCheckpoint: {fileID: 0}
-  targetExit: {fileID: 1891936026}
-  routePlatforms:
-  - {fileID: 1237955651}
-  hazards:
-  - {fileID: 510119869}
-  - {fileID: 981752719}
-  - {fileID: 1819332445}
-  deathWall: {fileID: 1819332444}
-  hasDifficultyTarget: 0
-  targetFailureMin: 0
-  targetFailureMax: 1
-  bakedSnapshot:
-    segment_id: 2_3Gauntlet_checkpoint_1
-    segment_version: 1-3d3b108879e3
-    geometry_hash: 3d3b108879e31aeb5dd143ff369a44f8ef4abfc1ae0d67f5c6128dda48717f47
-    scene_name: 2_3Gauntlet
-    start_checkpoint_id: 'Objects[14]/Respawn (1)[6]'
-    target_checkpoint_id: 'Objects[14]/GreenPortal[7]'
-    target_kind: exit
-    target_cohort: first_attempt_per_player_version
-    scene_entry: 0
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 1
-    geometry:
-      start: {x: -11.443145, y: 4.782544, z: 0}
-      target: {x: 34.346855, y: -3.1074557, z: 0}
-      platforms:
-      - object_id: 'Grid[10]/Tilemap[0]'
-        kind: TilemapCollider2D
-        shape_hash: 332333644
-        x: 20.999998
-        y: 8.00001
-        width: 134.00002
-        height: 32.00002
-      hazards:
-      - object_id: 'Grid[10]/Hazards[2]'
-        kind: TilemapCollider2D
-        shape_hash: 2402751819
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      - object_id: 'Grid[10]/VoidZone[4]'
-        kind: TilemapCollider2D
-        shape_hash: 1255090583
-        x: 18
-        y: -21
-        width: 68
-        height: 2
-      - object_id: 'Objects[14]/DeathWall[2]'
-        kind: BoxCollider2D
-        shape_hash: 3001051472
-        x: -16.783146
-        y: 40.15931
-        width: 0.5
-        height: 100
-      death_wall_speed: 4
-      death_wall_head_start: 8
 --- !u!114 &1203870460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54590,12 +54714,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55e710d785864501a820d22c77597a35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!61 &1819332445 stripped
-BoxCollider2D:
-  m_CorrespondingSourceObject: {fileID: 100000003, guid: 3f3454d87bb241449abd43a3e148fe07,
-    type: 3}
-  m_PrefabInstance: {fileID: 1819332442}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1841001770
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57423,82 +57541,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 226853590}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2144940123
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 226853591}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4605aa6d26d408e9723534a6fc56006, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnalyticsSegmentDefinition
-  segmentId: 2_3Gauntlet_checkpoint_0
-  revision: 1
-  sceneEntry: 1
-  startCheckpoint: {fileID: 2144940122}
-  targetCheckpoint: {fileID: 1203870458}
-  targetExit: {fileID: 0}
-  routePlatforms:
-  - {fileID: 1237955651}
-  hazards:
-  - {fileID: 510119869}
-  - {fileID: 981752719}
-  - {fileID: 1819332445}
-  deathWall: {fileID: 1819332444}
-  hasDifficultyTarget: 0
-  targetFailureMin: 0
-  targetFailureMax: 1
-  bakedSnapshot:
-    segment_id: 2_3Gauntlet_checkpoint_0
-    segment_version: 1-82167f519af9
-    geometry_hash: 82167f519af9648c86fa9e52deb761a98273fa7f7808a6a345f779f8d049ce41
-    scene_name: 2_3Gauntlet
-    start_checkpoint_id: 'Objects[14]/Respawn[5]'
-    target_checkpoint_id: 'Objects[14]/Respawn (1)[6]'
-    target_kind: checkpoint
-    target_cohort: first_attempt_per_player_version
-    scene_entry: 1
-    has_difficulty_target: 0
-    target_failure_min: 0
-    target_failure_max: 1
-    geometry:
-      start: {x: -37.693146, y: -21.197456, z: 0}
-      target: {x: -11.443145, y: 4.782544, z: 0}
-      platforms:
-      - object_id: 'Grid[10]/Tilemap[0]'
-        kind: TilemapCollider2D
-        shape_hash: 332333644
-        x: 20.999998
-        y: 8.00001
-        width: 134.00002
-        height: 32.00002
-      hazards:
-      - object_id: 'Grid[10]/Hazards[2]'
-        kind: TilemapCollider2D
-        shape_hash: 2402751819
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      - object_id: 'Grid[10]/VoidZone[4]'
-        kind: TilemapCollider2D
-        shape_hash: 1255090583
-        x: 18
-        y: -21
-        width: 68
-        height: 2
-      - object_id: 'Objects[14]/DeathWall[2]'
-        kind: BoxCollider2D
-        shape_hash: 3001051472
-        x: -16.783146
-        y: 40.15931
-        width: 0.5
-        height: 100
-      death_wall_speed: 4
-      death_wall_head_start: 8
 --- !u!1 &7420000000000000000
 GameObject:
   m_ObjectHideFlags: 0
