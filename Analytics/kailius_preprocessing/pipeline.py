@@ -20,7 +20,8 @@ from .events import END, START, Event, normalize
 from .geometry import load_catalogue as catalogue
 from .model_inputs import CATEGORICAL, NUMERIC, candidate_rows, preprocessing, split_players
 from .reports import (
-    difficulty_report, revive_journeys, revive_quality, run_journeys, survey_journeys, survey_quality,
+    completion_report, difficulty_report, revive_journeys, revive_quality, run_journeys, survey_journeys,
+    survey_quality,
 )
 from .schema_contract import EVENT_CLASSES
 
@@ -304,6 +305,7 @@ def _write_dataset_tables(
     write_table(output, "runs", run_rows)
     write_table(output, "surveys", survey_rows)
     write_table(output, "difficulty", difficulty_report(rows, segments, minimum_players))
+    write_table(output, "segment_completion", completion_report(rows, segments))
     write_table(output, "splits", [
         {"player_id": player_id, "split": split}
         for player_id, split in splits.items()

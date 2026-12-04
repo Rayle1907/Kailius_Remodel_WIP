@@ -364,3 +364,41 @@ def difficulty_report(rows, segments, minimum):
             "target_failure_max": segment.get("target_failure_max") if has_target else None,
         })
     return result
+
+
+def completion_report(rows, segments):
+    attempts_by_segment = defaultdict(list)
+    for row in rows:
+        identity = (row["level_segment_id"], row["segment_version"], row["geometry_hash"])
+        attempts_by_segment[identity].append(row)
+
+    result = []
+    for identity, segment in sorted(segments.items()):
+        attempts = attempts_by_segment[identity]
+        has_target = segment.get("has_difficulty_target", False)
+        summary = {
+            "level_segment_id": identity[0],
+            "segment_version": identity[1],
+            "geometry_hash": identity[2],
+            "target_completion_min": 1 - segment["target_failure_max"] if has_target else None,
+            "target_completion_max": 1 - segment["target_failure_min"] if has_target else None,
+        }
+        cohorts = {
+            "overall": attempts,
+            "first_exposure": [row for row in attempts if row["first_attempt"]],
+            "retry": [row for row in attempts if not row["first_attempt"]],
+        }
+        for name, cohort in cohorts.items():
+            outcomes = Counter(row["outcome"] for row in cohort)
+            resolved = outcomes["success"] + outcomes["failure"]
+            summary.update({
+                f"{name}_players": len({row["player_id"] for row in cohort}),
+                f"{name}_starts": len(cohort),
+                f"{name}_successes": outcomes["success"],
+                f"{name}_failures": outcomes["failure"],
+                f"{name}_unresolved": len(cohort) - resolved,
+                f"{name}_resolved": resolved,
+                f"{name}_completion_rate": outcomes["success"] / resolved if resolved else None,
+            })
+        result.append(summary)
+    return result
