@@ -9,10 +9,11 @@ public static class ResearchPlayerState
     private const string TotalDeathsKey = "research_total_deaths";
     private const string OnboardingKey = "research_revive_onboarding_completed";
     private const string OnboardingRevisionKey = "research_revive_onboarding_revision";
-    public const int CurrentReviveOnboardingRevision = 2;
+    public const int CurrentReviveOnboardingRevision = 3;
 
     private const string PlaythroughKey = "research_playthrough_id";
     private const string OfferCountPrefix = "research_gauntlet_offers_v1_";
+    private const string PurchaseCountPrefix = "research_gauntlet_revive_purchases_v1_";
 
     public static string PlaythroughId
     {
@@ -56,6 +57,25 @@ public static class ResearchPlayerState
         return OfferCountPrefix + PlaythroughId + "_" + gauntletId;
     }
 
+    public static int GetGauntletRevivePurchaseCount(string gauntletId)
+    {
+        return Mathf.Max(0, PlayerPrefs.GetInt(GetGauntletRevivePurchaseCountKey(gauntletId), 0));
+    }
+
+    private static string GetGauntletRevivePurchaseCountKey(string gauntletId)
+    {
+        return PurchaseCountPrefix + PlaythroughId + "_" + gauntletId;
+    }
+
+    public static int AdvanceGauntletRevivePurchaseCount(string gauntletId)
+    {
+        int count = GetGauntletRevivePurchaseCount(gauntletId);
+        if (count < int.MaxValue) count++;
+        PlayerPrefs.SetInt(GetGauntletRevivePurchaseCountKey(gauntletId), count);
+        PlayerPrefs.Save();
+        return count;
+    }
+
     public static bool ResetEmbersAndGauntletOfferCount(string gauntletId)
     {
         if (string.IsNullOrWhiteSpace(gauntletId))
@@ -66,6 +86,7 @@ public static class ResearchPlayerState
         PremiumCurrencyBalance = InitialPremiumCurrency;
         PlayerPrefs.SetInt(BalanceKey, InitialPremiumCurrency);
         PlayerPrefs.SetInt(GetGauntletOfferCountKey(gauntletId), 0);
+        PlayerPrefs.SetInt(GetGauntletRevivePurchaseCountKey(gauntletId), 0);
         PlayerPrefs.Save();
         PremiumCurrencyBalanceChanged?.Invoke(PremiumCurrencyBalance);
         return true;

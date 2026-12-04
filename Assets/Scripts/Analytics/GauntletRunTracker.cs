@@ -297,7 +297,7 @@ public sealed class GauntletRunTracker : MonoBehaviour
 
     public int GetNextRevivePrice()
     {
-        return GetRevivePrice(ResearchPlayerState.GetGauntletOfferCount(currentGauntletId));
+        return GetRevivePrice(ResearchPlayerState.GetGauntletRevivePurchaseCount(currentGauntletId));
     }
 
     public bool ResetDebugEmbersAndOffers()
@@ -361,6 +361,7 @@ public sealed class GauntletRunTracker : MonoBehaviour
         pendingOffer.ResolvedAt = Time.realtimeSinceStartupAsDouble;
         if (response == "accepted")
         {
+            ResearchPlayerState.AdvanceGauntletRevivePurchaseCount(currentGauntletId);
             acceptedRevives++;
         }
 
