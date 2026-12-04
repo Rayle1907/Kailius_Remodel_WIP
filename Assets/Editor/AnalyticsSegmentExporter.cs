@@ -21,7 +21,14 @@ public static class AnalyticsSegmentExporter
         if (EditorApplication.isPlayingOrWillChangePlaymode)
             throw new InvalidOperationException("Bake analytics geometry outside Play Mode.");
         var definitions = UnityEngine.Object.FindObjectsByType<AnalyticsSegmentDefinition>(FindObjectsInactive.Include);
-        if (definitions.Length == 0) throw new InvalidOperationException("Add AnalyticsSegmentDefinition components and author route boundaries before export.");
+        if (definitions.Length == 0)
+            throw new InvalidOperationException(
+                "No AnalyticsSegmentDefinition components were found in the loaded scenes. "
+                + "Open the gameplay scene in Edit Mode and add this component to each playable segment. "
+                + "Assign a Start Checkpoint, exactly one Target Checkpoint or Target Exit, and Route Platforms in traversal order. "
+                + "Mark the starting route(s) as Scene Entry and use the same Start Checkpoint for each. "
+                + "For continuations, match each segment's target checkpoint to the next segment's start checkpoint. "
+                + "Then run Tools > Analytics > Bake and export loaded segment catalogue.");
         foreach (var definition in definitions) definition.ValidateConfiguration();
         var snapshots = definitions.Select(item => item.Capture()).OrderBy(item => item.segment_id).ToArray();
         if (snapshots.GroupBy(item => item.segment_id).Any(group => group.Count() > 1))
