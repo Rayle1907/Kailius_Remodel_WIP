@@ -1,0 +1,57 @@
+{
+  "pipeline_version": "1.0.0",
+  "config": {
+    "input_globs": [
+      "2026-12-03 17.25 - Kailius Research Project - New Report.csv"
+    ],
+    "catalogue_globs": [
+      "catalogues/segments-20261113-210226-7712005.json"
+    ],
+    "environment": "production",
+    "extraction_start_utc": "2026-11-01T00:00:00Z",
+    "extraction_end_utc": "2026-12-04T00:00:00Z",
+    "output_dir": "processed-pcg-matched",
+    "expected_raw_rows": 560,
+    "minimum_players": 30,
+    "seed": 42,
+    "query_file": null
+  },
+  "config_sha256": "7c17a12f8857ea2eba2d74593015a108625fb848d83c667ddbd436f819ec9b0b",
+  "source_code_sha256": {
+    "attempts.py": "58799172ba8edd13c4d2c206a72e9b23c62ddad535dd3c4009d1f758fbc29876",
+    "events.py": "98e0ace7c546681d535e4699820ccca9945125087b430a2aee59e4d0ef7225a3",
+    "fixtures.py": "dc6476aedf9bc130a947417d249e178089efc23b4f8c893fc0f2afbc96e07b53",
+    "geometry.py": "b422bfe3b0190d8e42c488a121547b022ab51d13d1576a4bbe76ff22b9ad9333",
+    "model_inputs.py": "cffd6d0956320e278fef4d003ca3f0d62be063ebd0bbf323df7b86d0a6fc2295",
+    "pipeline.py": "756ac80201133f8c17caa0dac102a218424f3609e2d9c2c9eee3b8b08fd8b283",
+    "reports.py": "da41bf1b257063bb0f9a10c59dc716f4203fb9cad996b25cf6b869b03720731a",
+    "schema_contract.py": "a983dd673a18a08974e1053a1ed9f70deb5451ff02f2390ca6d3b2b5772df863",
+    "__init__.py": "661cd029667c445ad32248fbcfcec1d78e0323de5ef0b31f039c3c3435900ed8",
+    "__main__.py": "0152f9803cc54df77dc8146ed1c55624f26ae9ffffd6e80d533070505e881534"
+  },
+  "source_files": [
+    {
+      "path": "F:\\ITU\\ITU 3rd sem\\ProjectS\\Kailius_WIP\\Kailius\\Analytics\\2026-12-03 17.25 - Kailius Research Project - New Report.csv",
+      "sha256": "8db50047c3283589457fe10db4afbdececc8848bdb08fd2a1477112c14d73a61"
+    },
+    {
+      "path": "F:\\ITU\\ITU 3rd sem\\ProjectS\\Kailius_WIP\\Kailius\\Analytics\\catalogues\\segments-20261113-210226-7712005.json",
+      "sha256": "c4ffc73208a6490c7c16219c871ab6b3a58e6db40faf9cfc418372c4b6c5e3ff"
+    }
+  ],
+  "query_sha256": null,
+  "created_utc": "2026-12-03T16:39:15.197607+00:00",
+  "extraction_window_utc": {
+    "start_inclusive": "2026-11-01T00:00:00Z",
+    "end_exclusive": "2026-12-04T00:00:00Z"
+  },
+  "extraction_environment": "production",
+  "python": "3.12.10",
+  "packages": {
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.5.2"
+  },
+  "seed": 42
+}

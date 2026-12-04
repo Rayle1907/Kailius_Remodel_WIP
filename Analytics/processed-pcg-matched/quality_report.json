@@ -1,0 +1,87 @@
+{
+  "raw_rows": 560,
+  "deduplicated_copies": 0,
+  "status": "ready",
+  "valid_events": 560,
+  "attempts": 88,
+  "labelled_attempts": 82,
+  "unresolved_attempts": 6,
+  "rejections_by_reason": {
+    "missing_or_conflicting_attempt_boundaries": 45
+  },
+  "partitions_missing_both_classes": [],
+  "players_per_split": {
+    "train": 7,
+    "test": 2,
+    "validation": 3
+  },
+  "event_coverage": {
+    "player_death": 166,
+    "player_failure": 176,
+    "segment_attempt_started": 88,
+    "segment_attempt_ended": 130,
+    "revive_offer_shown": 0,
+    "revive_offer_resolved": 0,
+    "revive_outcome_observed": 0,
+    "gauntlet_run_started": 0,
+    "gauntlet_run_ended": 0,
+    "survey_invitation_shown": 0,
+    "survey_invitation_resolved": 0,
+    "survey_submitted": 0
+  },
+  "attempt_rejection_counts": {
+    "missing_or_conflicting_attempt_boundaries": 45
+  },
+  "attempt_boundary_quality": {
+    "missing_ordering": 0,
+    "sdk_session_transitions": 0,
+    "missing_terminal_events": 3,
+    "missing_or_conflicting_boundaries": 45,
+    "identity_mismatches": 0,
+    "invalid_identity_events": 0
+  },
+  "revive_journey_quality": {
+    "journeys": 0,
+    "status_counts": {},
+    "incomplete_journeys": 0,
+    "conflicting_journeys": 0,
+    "quality_counts": {},
+    "events_missing_offer_id": 0,
+    "orphan_attempt_links": 0,
+    "orphan_run_links": 0
+  },
+  "run_quality": {
+    "journeys": 0,
+    "status_counts": {},
+    "incomplete_journeys": 0,
+    "conflicting_journeys": 0,
+    "quality_counts": {},
+    "events_missing_run_id": 0
+  },
+  "survey_quality": {
+    "journeys": 0,
+    "submitted": 0,
+    "complete_submissions": 0,
+    "partial_submissions": 0,
+    "submissions_missing_survey_completeness": 0,
+    "unsubmitted_accepted": 0,
+    "submissions_missing_survey_answered_count": 0,
+    "survey_answered_count_distribution": {},
+    "status_counts": {},
+    "incomplete_journeys": 0,
+    "conflicting_journeys": 0,
+    "quality_counts": {},
+    "events_missing_survey_id": 0
+  },
+  "broken_links": {
+    "revive_attempt_links": 0,
+    "revive_run_links": 0,
+    "survey_run_links": 0,
+    "attempt_run_links": 88
+  },
+  "unresolved_by_segment_and_variant": {
+    "1_1_2:1-164c185851e9:A": 2,
+    "1_1_1:1-7cdba3cf7fce:B": 3,
+    "1_1_1:1-7cdba3cf7fce:A": 1
+  }
+}

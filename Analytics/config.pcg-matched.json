@@ -1,0 +1,16 @@
+{
+  "input_globs": [
+    "2026-12-03 17.25 - Kailius Research Project - New Report.csv"
+  ],
+  "catalogue_globs": [
+    "catalogues/segments-20261113-210226-7712005.json"
+  ],
+  "environment": "production",
+  "extraction_start_utc": "2026-11-01T00:00:00Z",
+  "extraction_end_utc": "2026-12-04T00:00:00Z",
+  "output_dir": "processed-pcg-matched",
+  "expected_raw_rows": 560,
+  "minimum_players": 30,
+  "seed": 42,
+  "query_file": null
+}

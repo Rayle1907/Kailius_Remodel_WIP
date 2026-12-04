@@ -1,0 +1,152 @@
+{
+  "numeric": [
+    "health",
+    "defense",
+    "attack_damage",
+    "move_speed",
+    "jump_height",
+    "gravity",
+    "defeated_required_enemies",
+    "total_required_enemies",
+    "wall_distance",
+    "wall_active",
+    "attempt_number",
+    "prior_observed_attempts",
+    "prior_observed_failures",
+    "prior_segment_observed_failures",
+    "prior_active_seconds",
+    "history_incomplete",
+    "death_wall_head_start",
+    "death_wall_speed",
+    "drop_max",
+    "gap_max",
+    "gap_mean",
+    "hazard_clearance_min",
+    "hazard_count",
+    "platform_count",
+    "platform_width_mean",
+    "platform_width_min",
+    "rise_max",
+    "route_length"
+  ],
+  "categorical": [
+    "platform",
+    "offer_variant",
+    "start_reason",
+    "previous_outcome"
+  ],
+  "train_ranges": {
+    "health": {
+      "min": 25.0,
+      "max": 200.0
+    },
+    "defense": {
+      "min": 0.0,
+      "max": 5.0
+    },
+    "attack_damage": {
+      "min": 100.0,
+      "max": 110.0
+    },
+    "move_speed": {
+      "min": 10.0,
+      "max": 10.0
+    },
+    "jump_height": {
+      "min": 22.0,
+      "max": 22.0
+    },
+    "gravity": {
+      "min": -98.1000061035156,
+      "max": -98.1000061035156
+    },
+    "defeated_required_enemies": {
+      "min": 0.0,
+      "max": 2.0
+    },
+    "total_required_enemies": {
+      "min": 0.0,
+      "max": 3.0
+    },
+    "wall_distance": {
+      "min": 2.25,
+      "max": 93.5106735229492
+    },
+    "wall_active": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "attempt_number": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "prior_observed_attempts": {
+      "min": 0.0,
+      "max": 3.0
+    },
+    "prior_observed_failures": {
+      "min": 0.0,
+      "max": 3.0
+    },
+    "prior_segment_observed_failures": {
+      "min": 0.0,
+      "max": 3.0
+    },
+    "prior_active_seconds": {
+      "min": 0.0,
+      "max": 44.72278404235844
+    },
+    "history_incomplete": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "death_wall_head_start": {
+      "min": 8.0,
+      "max": 8.0
+    },
+    "death_wall_speed": {
+      "min": 4.0,
+      "max": 4.0
+    },
+    "drop_max": {
+      "min": 3.0,
+      "max": 19.999999046325684
+    },
+    "gap_max": {
+      "min": 2.437480926513672,
+      "max": 2.4374847412109375
+    },
+    "gap_mean": {
+      "min": 1.6327972412109375,
+      "max": 1.7231955187661308
+    },
+    "hazard_clearance_min": {
+      "min": 0.0,
+      "max": 0.498729944229126
+    },
+    "hazard_count": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "platform_count": {
+      "min": 8.0,
+      "max": 9.0
+    },
+    "platform_width_mean": {
+      "min": 6.673628913031684,
+      "max": 18.00783461332321
+    },
+    "platform_width_min": {
+      "min": 4.5625152587890625,
+      "max": 5.562522888183594
+    },
+    "rise_max": {
+      "min": 4.999999761581421,
+      "max": 24.999998807907104
+    },
+    "route_length": {
+      "min": 79.0732530079349,
+      "max": 156.27775341036568
+    }
+  }
+}

@@ -1,0 +1,3 @@
+level_segment_id,segment_version,geometry_hash,resolved_first_attempts,failures,successes,unresolved_first_attempts,unique_players,failure_probability,ci95_low,ci95_high,status,target_failure_min,target_failure_max
+1_1_1,1-7cdba3cf7fce,7cdba3cf7fcebfb6b44c6796cb108cd3fbdc4ba0dd7eaf1699bd75817dda18ed,11,10,1,0,11,0.9090909090909091,0.6226415635484043,0.9837678271141151,insufficient_evidence,0.20000000298023224,0.4000000059604645
+1_1_2,1-164c185851e9,164c185851e9ec97a4bafec155a94de2ad3d8890617e22282445403c82758e7b,7,2,5,0,7,0.2857142857142857,0.08221892400405678,0.6410655481673808,insufficient_evidence,0.20000000298023224,0.4000000059604645
