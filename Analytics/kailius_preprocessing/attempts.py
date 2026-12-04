@@ -63,6 +63,8 @@ def _attempt_row(start: Event, end: Event, segments: SegmentCatalog) -> Attempt 
         label={"failure": 1, "success": 0}.get(outcome),
         reason=end.get("reason", "missing_terminal_event"),
         duration_seconds=end.get("duration_seconds"),
+        progress_x=end.get("progress_x"),
+        progress_y=end.get("progress_y"),
         end_time_since_session_start=end.get("time_since_session_start"),
         end_sequence=end.get("event_sequence"),
         first_attempt=start["attempt_number"] == 1,

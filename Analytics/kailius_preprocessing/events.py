@@ -102,9 +102,9 @@ def _normalize_event_parameters(row: Event) -> None:
         if isinstance(value, bool):
             continue
         lowered = str(value).lower()
-        if lowered not in ("true", "false"):
+        if lowered not in ("true", "false", "0", "1"):
             raise ValueError("Invalid boolean " + field)
-        row[field] = lowered == "true"
+        row[field] = lowered in ("true", "1")
 
 
 def _normalize_attempt_fields(row: Event) -> None:
