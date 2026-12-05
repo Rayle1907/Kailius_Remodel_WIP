@@ -542,11 +542,11 @@ public class PlayerController : MonoBehaviour {
             currentRespawn.position.y,
             transform.position.z
         );
-        CheckpointRespawned?.Invoke(currentRespawn);
         if (GauntletRunTracker.Instance != null)
         {
             GauntletRunTracker.Instance.BeginAttemptAfterRespawn("checkpoint_respawn");
         }
+        CheckpointRespawned?.Invoke(currentRespawn);
         return true;
     }
 

@@ -52,6 +52,8 @@ public sealed class DeathWall : MonoBehaviour
     private bool activated;
     private bool stoppedForDeath;
     private bool resettingAfterRespawn;
+    private string pendingWallResetReason;
+    private string pendingWallResetTelemetryToken;
     private bool hiddenForRevive;
     private readonly Dictionary<SpriteRenderer, bool> reviveRendererStates = new Dictionary<SpriteRenderer, bool>();
     private readonly List<RetreatingWall> retreatingWalls = new List<RetreatingWall>();
@@ -137,6 +139,8 @@ public sealed class DeathWall : MonoBehaviour
 
     private void OnDisable()
     {
+        CancelPendingWallResetTelemetry();
+        pendingWallResetReason = null;
         ClearRetreatingWalls();
         if (playerController != null)
         {
@@ -148,6 +152,8 @@ public sealed class DeathWall : MonoBehaviour
 
     private void OnDestroy()
     {
+        CancelPendingWallResetTelemetry();
+        pendingWallResetReason = null;
         ClearRetreatingWalls();
         DestroyGeneratedObject(generatedSolidSprite);
         DestroyGeneratedObject(generatedSolidTexture);
@@ -173,7 +179,7 @@ public sealed class DeathWall : MonoBehaviour
         }
 
         direction = checkpointDirection;
-        ResetAfterRespawn(checkpoint.position);
+        ResetAfterRespawn(checkpoint.position, "checkpoint_respawn");
     }
 
     private void HandleSafePositionRespawned(Vector2 position)
@@ -183,14 +189,16 @@ public sealed class DeathWall : MonoBehaviour
             return;
         }
 
-        ResetAfterRespawn(position);
+        ResetAfterRespawn(position, "local_recovery");
     }
 
-    private void ResetAfterRespawn(Vector2 respawnPosition)
+    private void ResetAfterRespawn(Vector2 respawnPosition, string resetReason)
     {
+        CancelPendingWallResetTelemetry();
         ClearRetreatingWalls();
         stoppedForDeath = playerStats != null && playerStats.health <= 0;
         resettingAfterRespawn = !stoppedForDeath && gameplayCamera != null;
+        pendingWallResetReason = stoppedForDeath ? null : resetReason;
 
         Vector2 resetPosition = respawnPosition;
         SetAxisPosition(ref resetPosition, direction, GetAxisPosition(respawnPosition, direction) - DirectionSign(direction) * headStart);
@@ -207,13 +215,17 @@ public sealed class DeathWall : MonoBehaviour
             lethalCollider.enabled = !stoppedForDeath && !resettingAfterRespawn;
         }
         UpdatePresentationAndCollider();
+        if (!resettingAfterRespawn && !stoppedForDeath)
+        {
+            CompleteWallResetTelemetry();
+        }
     }
 
     private void ActivateAt(Transform checkpoint)
     {
         activated = true;
         SetPresentationVisible(true);
-        ResetAfterRespawn(checkpoint.position);
+        ResetAfterRespawn(checkpoint.position, "initial_activation");
     }
 
     private void FixedUpdate()
@@ -270,6 +282,7 @@ public sealed class DeathWall : MonoBehaviour
 
         UpdateRetreatingWalls(Time.deltaTime);
 
+        bool resetFinishedThisFrame = false;
         if (resettingAfterRespawn)
         {
             Vector2 resetPosition = CameraPosition2D;
@@ -286,10 +299,15 @@ public sealed class DeathWall : MonoBehaviour
             {
                 lethalCollider.enabled = true;
             }
+            resetFinishedThisFrame = true;
         }
 
         FollowCameraCrossAxis();
         UpdatePresentationAndCollider();
+        if (resetFinishedThisFrame)
+        {
+            CompleteWallResetTelemetry();
+        }
     }
 
     private void FollowCameraCrossAxis()
@@ -304,6 +322,8 @@ public sealed class DeathWall : MonoBehaviour
 
     private void PauseAtCheckpointOnDeath()
     {
+        CancelPendingWallResetTelemetry();
+        pendingWallResetReason = null;
         ClearRetreatingWalls();
         resettingAfterRespawn = false;
         if (stoppedForDeath)
@@ -324,6 +344,46 @@ public sealed class DeathWall : MonoBehaviour
         Vector2 position = body.position;
         SetAxisPosition(ref position, direction, GetAxisPosition(checkpoint.position, direction) - DirectionSign(direction) * headStart);
         body.position = position;
+    }
+
+    private void CompleteWallResetTelemetry()
+    {
+        if (string.IsNullOrEmpty(pendingWallResetReason)
+            || stoppedForDeath
+            || resettingAfterRespawn
+            || lethalCollider == null
+            || !lethalCollider.enabled
+            || playerController == null)
+        {
+            return;
+        }
+
+        string resetReason = pendingWallResetReason;
+        pendingWallResetReason = null;
+        float distance = Mathf.Abs(
+            GetAxisPosition(body.position, direction)
+            - GetAxisPosition(playerController.transform.position, direction));
+        GauntletRunTracker tracker = GauntletRunTracker.Instance;
+        if (tracker == null) return;
+
+        string segmentId = string.IsNullOrWhiteSpace(tracker.CurrentSegmentId)
+            ? gameObject.scene.name
+            : tracker.CurrentSegmentId;
+        pendingWallResetTelemetryToken = tracker.RecordWallResetDone(
+            distance, AnalyticsActive, resetReason, segmentId, gameObject.scene.name);
+    }
+
+    private void CancelPendingWallResetTelemetry()
+    {
+        if (!string.IsNullOrEmpty(pendingWallResetTelemetryToken)
+            && GauntletRunTracker.Instance != null)
+        {
+            // A token exists only after a reset was measured. Preserve that sample,
+            // linking it only if its scheduled attempt actually started.
+            GauntletRunTracker.Instance.FinalizePendingWallResetDone(pendingWallResetTelemetryToken);
+        }
+
+        pendingWallResetTelemetryToken = null;
     }
 
     private bool IsCameraAheadOfPlayer(float tolerance)

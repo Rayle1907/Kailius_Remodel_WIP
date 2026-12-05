@@ -22,11 +22,19 @@ internal sealed class CheckpointAttemptCoordinator
     private string attemptSceneName;
     private bool attemptTelemetryRecorded;
     private bool attemptTelemetrySuppressed;
+    private int nextStartVersion;
+    private int pendingStartVersion;
+    private int telemetryStartVersion;
+    private string telemetryStartReason;
 
     public string AttemptId => state.AttemptId;
     public string TelemetryAttemptId => attemptTelemetryRecorded && !attemptTelemetrySuppressed ? state.AttemptId : null;
     public string SegmentId => snapshot == null ? null : snapshot.segment_id;
     public bool AwaitingRoute => routeChoices.Length > 1;
+    public int PendingStartVersion => pendingStart ? pendingStartVersion : 0;
+    public string PendingStartReason => pendingStart ? pendingReason : null;
+    public int TelemetryStartVersion => attemptTelemetryRecorded && !attemptTelemetrySuppressed ? telemetryStartVersion : 0;
+    public string TelemetryStartReason => attemptTelemetryRecorded && !attemptTelemetrySuppressed ? telemetryStartReason : null;
 
     public CheckpointAttemptCoordinator(Func<SegmentAttemptStartedEvent, bool> recordStarted = null,
         Action<SegmentAttemptEndedEvent> recordEnded = null)
@@ -52,12 +60,14 @@ internal sealed class CheckpointAttemptCoordinator
         return true;
     }
 
-    public void Schedule(string reason, int startFrame)
+    public int Schedule(string reason, int startFrame)
     {
-        if (state.AttemptId != null || snapshot == null) return;
+        if (state.AttemptId != null || snapshot == null) return 0;
         pendingStart = true;
         pendingReason = reason;
         resumeFrame = startFrame;
+        pendingStartVersion = ++nextStartVersion;
+        return pendingStartVersion;
     }
 
     public void Tick(int frame, double elapsedSeconds, float timeScale, bool isGauntlet, string runId)
@@ -131,6 +141,8 @@ internal sealed class CheckpointAttemptCoordinator
         }
         attemptTelemetryRecorded = false;
         attemptTelemetrySuppressed = false;
+        telemetryStartVersion = 0;
+        telemetryStartReason = null;
     }
 
     public void SuppressCurrentTelemetry()
@@ -150,19 +162,24 @@ internal sealed class CheckpointAttemptCoordinator
         snapshot = null;
         pendingStart = false;
         pendingReason = null;
+        pendingStartVersion = 0;
+        telemetryStartReason = null;
     }
 
     public void CancelPendingStart()
     {
         pendingStart = false;
         pendingReason = null;
+        pendingStartVersion = 0;
     }
 
     private bool Start(string reason, bool isGauntlet, string runId)
     {
         if (!isGauntlet || snapshot == null || string.IsNullOrEmpty(runId)
             || !state.Begin(snapshot.segment_id, snapshot.segment_version, snapshot.geometry_hash)) return false;
+        int startedVersion = pendingStartVersion;
         pendingStart = false;
+        pendingStartVersion = 0;
         attemptRunId = runId;
         attemptSceneName = player.gameObject.scene.name;
         ResearchTelemetryContext context = ResearchTelemetryEvent.CaptureContext(
@@ -189,6 +206,8 @@ internal sealed class CheckpointAttemptCoordinator
                 ? -1f : Mathf.Abs(definition.Wall.transform.position.x - player.transform.position.x),
             WallActive = definition != null && definition.Wall != null && definition.Wall.AnalyticsActive
         });
+        telemetryStartVersion = attemptTelemetryRecorded ? startedVersion : 0;
+        telemetryStartReason = attemptTelemetryRecorded ? (reason ?? "unknown") : null;
         return true;
     }
 }

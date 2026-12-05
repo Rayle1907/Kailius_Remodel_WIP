@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public sealed class GauntletRunTracker : MonoBehaviour
 {
     public const string ExperimentVersion = "revive_study_v4";
+    private const double WallResetAttemptStartTimeoutSeconds = 5.0;
 
     public static GauntletRunTracker Instance { get; private set; }
 
@@ -38,6 +39,8 @@ public sealed class GauntletRunTracker : MonoBehaviour
     private bool startEventRecorded;
     private bool runTelemetrySuppressed;
     private PendingOffer pendingOffer;
+    private PendingWallReset pendingWallReset;
+    private int latestCheckpointRespawnStartVersion;
     private string lastDeathAttemptId = string.Empty;
     private readonly CheckpointAttemptCoordinator attemptCoordinator = new CheckpointAttemptCoordinator();
 
@@ -65,6 +68,22 @@ public sealed class GauntletRunTracker : MonoBehaviour
         public bool ShownEventRecorded;
         public bool ResolvedEventRecorded;
         public bool AnalyticsSuppressed;
+    }
+
+    private sealed class PendingWallReset
+    {
+        public string Token;
+        public string OfferVariant;
+        public string SceneName;
+        public string PlaythroughId;
+        public string RunId;
+        public string GauntletSessionId;
+        public string SegmentId;
+        public string ResetReason;
+        public float WallDistance;
+        public bool WallActive;
+        public double ExpiresAt;
+        public int ExpectedStartVersion;
     }
 
     private void OnEnable()
@@ -128,6 +147,7 @@ public sealed class GauntletRunTracker : MonoBehaviour
         if (pendingOffer != null) pendingOffer.AnalyticsSuppressed = true;
         if (IsCurrentSceneGauntlet) runTelemetrySuppressed = true;
         attemptCoordinator.SuppressCurrentTelemetry();
+        pendingWallReset = null;
     }
 
     public void BeginTelemetryAfterConsentGrant()
@@ -179,13 +199,155 @@ public sealed class GauntletRunTracker : MonoBehaviour
 
     public void BeginAttemptAfterRespawn(string reason)
     {
-        attemptCoordinator.Schedule(reason, Time.frameCount + 1);
+        int startVersion = attemptCoordinator.Schedule(reason, Time.frameCount + 1);
+        if (string.Equals(reason, "checkpoint_respawn", StringComparison.Ordinal))
+            latestCheckpointRespawnStartVersion = startVersion;
+        if (pendingWallReset == null || pendingWallReset.ExpectedStartVersion != 0) return;
+
+        bool matchesCheckpointRespawn = string.Equals(reason, "checkpoint_respawn", StringComparison.Ordinal)
+            && string.Equals(pendingWallReset.ResetReason, "checkpoint_respawn", StringComparison.Ordinal)
+            && pendingWallReset.SceneName == currentSceneName
+            && pendingWallReset.RunId == CurrentRunId
+            && startVersion != 0;
+        if (matchesCheckpointRespawn)
+        {
+            pendingWallReset.ExpectedStartVersion = startVersion;
+            return;
+        }
+
+        FinalizePendingWallReset();
     }
 
     private void Update()
     {
         attemptCoordinator.Tick(Time.frameCount, Time.unscaledDeltaTime, Time.timeScale,
             IsCurrentSceneGauntlet, CurrentRunId);
+        ResolvePendingWallReset();
+    }
+
+    public string RecordWallResetDone(float wallDistance, bool wallActive,
+        string wallResetReason, string segmentId, string sceneName)
+    {
+        if (!ResearchAnalyticsBootstrap.HasAnalyticsConsent || ResearchAnalyticsBootstrap.IsShuttingDown)
+            return null;
+
+        PendingWallReset measurement = new PendingWallReset
+        {
+            Token = Guid.NewGuid().ToString("N"),
+            OfferVariant = ResearchPlayerState.OfferVariant,
+            SceneName = string.IsNullOrWhiteSpace(sceneName) ? currentSceneName : sceneName,
+            PlaythroughId = ResearchPlayerState.PlaythroughId,
+            RunId = CurrentRunId ?? string.Empty,
+            GauntletSessionId = CurrentGauntletSessionId ?? string.Empty,
+            SegmentId = string.IsNullOrWhiteSpace(segmentId)
+                ? (string.IsNullOrWhiteSpace(CurrentSegmentId) ? sceneName : CurrentSegmentId)
+                : segmentId,
+            ResetReason = wallResetReason ?? "unknown",
+            WallDistance = wallDistance,
+            WallActive = wallActive,
+            ExpiresAt = Time.realtimeSinceStartupAsDouble + WallResetAttemptStartTimeoutSeconds
+        };
+
+        string attemptId = attemptCoordinator.TelemetryAttemptId;
+        if (string.Equals(measurement.ResetReason, "checkpoint_respawn", StringComparison.Ordinal))
+        {
+            if (attemptCoordinator.PendingStartVersion != 0
+                && string.Equals(attemptCoordinator.PendingStartReason, "checkpoint_respawn", StringComparison.Ordinal)
+                && attemptCoordinator.PendingStartVersion == latestCheckpointRespawnStartVersion)
+            {
+                measurement.ExpectedStartVersion = latestCheckpointRespawnStartVersion;
+                pendingWallReset = measurement;
+                return measurement.Token;
+            }
+
+            if (!string.IsNullOrEmpty(attemptId)
+                && attemptCoordinator.TelemetryStartVersion != 0
+                && attemptCoordinator.TelemetryStartVersion == latestCheckpointRespawnStartVersion)
+            {
+                RecordWallResetEvent(measurement, attemptId);
+                return null;
+            }
+
+            RecordWallResetEvent(measurement, string.Empty);
+            return null;
+        }
+
+        RecordWallResetEvent(measurement, attemptId ?? string.Empty);
+        return null;
+    }
+
+    public void FinalizePendingWallResetDone(string token)
+    {
+        if (pendingWallReset != null && pendingWallReset.Token == token)
+            FinalizePendingWallReset();
+    }
+
+    private void ResolvePendingWallReset()
+    {
+        if (pendingWallReset == null) return;
+        if (!ResearchAnalyticsBootstrap.HasAnalyticsConsent || ResearchAnalyticsBootstrap.IsShuttingDown)
+        {
+            pendingWallReset = null;
+            return;
+        }
+
+        PendingWallReset measurement = pendingWallReset;
+        if (Time.realtimeSinceStartupAsDouble >= measurement.ExpiresAt
+            || measurement.SceneName != currentSceneName
+            || measurement.RunId != (CurrentRunId ?? string.Empty))
+        {
+            FinalizePendingWallReset();
+            return;
+        }
+
+        if (measurement.ExpectedStartVersion == 0) return;
+        if (attemptCoordinator.TelemetryStartVersion == measurement.ExpectedStartVersion)
+        {
+            RecordPendingWallReset(attemptCoordinator.TelemetryAttemptId ?? string.Empty);
+            return;
+        }
+
+        if (attemptCoordinator.PendingStartVersion != measurement.ExpectedStartVersion)
+            FinalizePendingWallReset();
+    }
+
+    private void FinalizePendingWallReset()
+    {
+        if (pendingWallReset == null) return;
+        PendingWallReset measurement = pendingWallReset;
+        string attemptId = string.Empty;
+        if (measurement.ExpectedStartVersion != 0
+            && measurement.SceneName == currentSceneName
+            && measurement.RunId == (CurrentRunId ?? string.Empty)
+            && attemptCoordinator.TelemetryStartVersion == measurement.ExpectedStartVersion)
+        {
+            attemptId = attemptCoordinator.TelemetryAttemptId ?? string.Empty;
+        }
+
+        RecordPendingWallReset(attemptId);
+    }
+
+    private void RecordPendingWallReset(string attemptId)
+    {
+        if (pendingWallReset == null) return;
+        PendingWallReset measurement = pendingWallReset;
+        pendingWallReset = null;
+        RecordWallResetEvent(measurement, attemptId);
+    }
+
+    private static void RecordWallResetEvent(PendingWallReset measurement, string attemptId)
+    {
+        ResearchTelemetryContext context = ResearchTelemetryEvent.CaptureContext(
+            measurement.OfferVariant, measurement.SceneName, measurement.PlaythroughId,
+            measurement.RunId, measurement.GauntletSessionId);
+        ResearchAnalytics.RecordWallResetDone(new WallResetDoneEvent(context)
+        {
+            AttemptId = attemptId ?? string.Empty,
+            SegmentId = measurement.SegmentId ?? string.Empty,
+            WallDistance = measurement.WallDistance,
+            WallActive = measurement.WallActive,
+            WallResetReason = measurement.ResetReason
+        });
     }
 
     private void EndActiveAttempt(string outcome, string reason)
@@ -400,6 +562,7 @@ public sealed class GauntletRunTracker : MonoBehaviour
 
     public void EndCurrentRun(string reason)
     {
+        FinalizePendingWallReset();
         if (string.IsNullOrEmpty(CurrentRunId) || !IsCurrentSceneGauntlet)
         {
             return;
@@ -472,8 +635,10 @@ public sealed class GauntletRunTracker : MonoBehaviour
 
     private void StartRunForScene(Scene scene, string startReason, bool preserveGauntletSession = false)
     {
+        FinalizePendingWallReset();
         EndActiveAttempt("unresolved", "scene_changed");
         attemptCoordinator.ResetScene();
+        latestCheckpointRespawnStartVersion = 0;
         bool continuingRun = preserveGauntletSession
             && IsCurrentSceneGauntlet
             && !string.IsNullOrEmpty(CurrentRunId);
