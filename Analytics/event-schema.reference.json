@@ -436,6 +436,26 @@
       "description": "Records the end of a segment attempt, including its outcome, end reason, duration, and final position."
     },
     {
+      "name": "wall_reset_done",
+      "parameters": [
+        { "name": "schema_version", "type": "integer", "required": true },
+        { "name": "event_sequence", "type": "integer", "required": true },
+        { "name": "time_since_session_start", "type": "float", "required": true },
+        { "name": "offer_variant", "type": "string", "required": true },
+        { "name": "experiment_version", "type": "string", "required": true },
+        { "name": "scene_name", "type": "string", "required": true },
+        { "name": "playthrough_id", "type": "string", "required": true },
+        { "name": "run_id", "type": "string", "required": true },
+        { "name": "gauntlet_session_id", "type": "string", "required": true },
+        { "name": "attempt_id", "type": "string", "required": true },
+        { "name": "level_segment_id", "type": "string", "required": true },
+        { "name": "wall_distance", "type": "float", "required": true },
+        { "name": "wall_active", "type": "boolean", "required": true },
+        { "name": "wall_reset_reason", "type": "string", "required": true }
+      ],
+      "description": "Records the wall-to-player distance when an initial activation, checkpoint respawn, or local recovery reset finishes and the lethal collider becomes enabled. Distance is measured along the chase direction to the player's position and excludes the decorative fade."
+    },
+    {
       "name": "revive_offer_shown",
       "parameters": [
         {
@@ -1320,12 +1340,17 @@
     {
       "name": "wall_distance",
       "type": "float",
-      "description": "Wall-distance measurement recorded at the beginning of the attempt."
+      "description": "Distance in world units from the death wall's lethal front to the player's position along the chase direction, sampled at the event-specific observation moment."
     },
     {
       "name": "wall_active",
       "type": "boolean",
-      "description": "Whether the tracked wall is active at the beginning of the attempt."
+      "description": "Whether the death wall is activated and not stopped by death at the event-specific observation moment."
+    },
+    {
+      "name": "wall_reset_reason",
+      "type": "string",
+      "description": "Reason the wall reset completed: initial_activation, checkpoint_respawn, or local_recovery."
     },
     {
       "name": "outcome",

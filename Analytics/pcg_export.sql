@@ -12,4 +12,4 @@ WHERE e.EVENT_TIMESTAMP >= p.extraction_start_utc
   AND e.EVENT_TIMESTAMP < p.extraction_end_utc
   AND e.EVENT_LEVEL = 0
   AND e.EVENT_NAME IN ('segment_attempt_started', 'segment_attempt_ended',
-                       'player_death', 'player_failure');
+                       'player_death', 'player_failure', 'wall_reset_done');

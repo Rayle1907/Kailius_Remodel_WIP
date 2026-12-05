@@ -12,7 +12,7 @@ WHERE e.EVENT_TIMESTAMP >= p.extraction_start_utc
   AND e.EVENT_TIMESTAMP < p.extraction_end_utc
   AND e.EVENT_LEVEL = 0
   AND e.EVENT_NAME IN ('segment_attempt_started', 'segment_attempt_ended',
-                     'player_death', 'player_failure', 'revive_offer_shown',
+                     'player_death', 'player_failure', 'wall_reset_done', 'revive_offer_shown',
                      'revive_offer_resolved', 'revive_outcome_observed',
                      'gauntlet_run_started', 'gauntlet_run_ended',
                      'survey_invitation_shown', 'survey_invitation_resolved',

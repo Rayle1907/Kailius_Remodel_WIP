@@ -29,6 +29,7 @@ internal static class ResearchAnalytics
     public static bool RecordRunEnded(GauntletRunEndedEvent analyticsEvent) => Record(analyticsEvent);
     public static bool RecordAttemptStarted(SegmentAttemptStartedEvent analyticsEvent) => Record(analyticsEvent);
     public static bool RecordAttemptEnded(SegmentAttemptEndedEvent analyticsEvent) => Record(analyticsEvent);
+    public static bool RecordWallResetDone(WallResetDoneEvent analyticsEvent) => Record(analyticsEvent);
     public static bool RecordSurveyInvitationShown(SurveyInvitationShownEvent analyticsEvent) => RecordSurvey(analyticsEvent);
     public static bool RecordSurveyInvitationResolved(SurveyInvitationResolvedEvent analyticsEvent) => RecordSurvey(analyticsEvent);
     public static bool RecordSurveySubmitted(SurveySubmittedEvent analyticsEvent) => RecordSurvey(analyticsEvent);

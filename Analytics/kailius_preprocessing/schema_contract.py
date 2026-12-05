@@ -33,6 +33,7 @@ EVENT_CLASSES = {
     "player_failure": "PlayerFailureEvent",
     "segment_attempt_started": "SegmentAttemptStartedEvent",
     "segment_attempt_ended": "SegmentAttemptEndedEvent",
+    "wall_reset_done": "WallResetDoneEvent",
     "revive_offer_shown": "ReviveOfferShownEvent",
     "revive_offer_resolved": "ReviveOfferResolvedEvent",
     "revive_outcome_observed": "ReviveOutcomeObservedEvent",
@@ -94,7 +95,7 @@ def validate_contract(reference_path, source_path):
     survey_answers = {name: "integer" for name in _survey_parameter_names(source_path)}
     telemetry_classes = {
         "PlayerDeathEvent", "PlayerFailureEvent", "SegmentAttemptStartedEvent",
-        "SegmentAttemptEndedEvent", "ReviveOfferShownEvent", "ReviveOfferResolvedEvent",
+        "SegmentAttemptEndedEvent", "WallResetDoneEvent", "ReviveOfferShownEvent", "ReviveOfferResolvedEvent",
         "ReviveOutcomeObservedEvent", "GauntletRunStartedEvent", "GauntletRunEndedEvent",
         "SurveyInvitationShownEvent", "SurveyInvitationResolvedEvent", "SurveySubmittedEvent",
     }

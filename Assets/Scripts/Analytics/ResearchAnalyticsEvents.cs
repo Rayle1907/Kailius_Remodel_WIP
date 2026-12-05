@@ -195,6 +195,16 @@ internal sealed class SegmentAttemptStartedEvent : ResearchTelemetryEvent
     public int TotalRequiredEnemies { set => SetParameter("total_required_enemies", value); }
 }
 
+internal sealed class WallResetDoneEvent : ResearchTelemetryEvent
+{
+    public WallResetDoneEvent(ResearchTelemetryContext context) : base("wall_reset_done", context) { }
+    public string AttemptId { set => SetParameter("attempt_id", value); }
+    public string SegmentId { set => SetParameter("level_segment_id", value); }
+    public float WallDistance { set => SetParameter("wall_distance", value); }
+    public bool WallActive { set => SetParameter("wall_active", value); }
+    public string WallResetReason { set => SetParameter("wall_reset_reason", value); }
+}
+
 internal sealed class SegmentAttemptEndedEvent : ResearchTelemetryEvent
 {
     public string GeometryHash { set => SetParameter("geometry_hash", value); }
