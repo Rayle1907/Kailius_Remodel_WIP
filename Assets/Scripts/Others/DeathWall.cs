@@ -23,6 +23,7 @@ public sealed class DeathWall : MonoBehaviour
     [SerializeField] private SpriteRenderer gradientRenderer;
     [SerializeField, Min(0f)] private float speed = 10f;
     [SerializeField, Min(0f)] private float headStart = 8f;
+    [SerializeField, Range(0f, 3f)] private float initialActivationExtraLead;
     [SerializeField, Min(0f)] private float directionChangeRetreatDuration = 0.4f;
     [SerializeField, Min(0f)] private float directionChangeRetreatDistance = 2f;
     [SerializeField, Range(0.01f, 0.5f)] private float gradientViewportFraction = 0.15f;
@@ -209,6 +210,10 @@ public sealed class DeathWall : MonoBehaviour
             resetPosition = SetCrossAxisPosition(resetPosition, direction, CameraPosition2D);
         }
 
+        if (gameplayCamera == null)
+        {
+            ApplyInitialActivationLead(ref resetPosition);
+        }
         body.position = resetPosition;
         if (lethalCollider != null)
         {
@@ -226,6 +231,16 @@ public sealed class DeathWall : MonoBehaviour
         activated = true;
         SetPresentationVisible(true);
         ResetAfterRespawn(checkpoint.position, "initial_activation");
+    }
+
+    private void ApplyInitialActivationLead(ref Vector2 position)
+    {
+        if (pendingWallResetReason == "initial_activation")
+        {
+            float offset = Mathf.Clamp(initialActivationExtraLead, 0f, 3f);
+            float axis = GetAxisPosition(position, direction) - DirectionSign(direction) * offset;
+            SetAxisPosition(ref position, direction, axis);
+        }
     }
 
     private void FixedUpdate()
@@ -294,6 +309,8 @@ public sealed class DeathWall : MonoBehaviour
                 return;
             }
 
+            ApplyInitialActivationLead(ref resetPosition);
+            body.position = resetPosition;
             resettingAfterRespawn = false;
             if (lethalCollider != null)
             {
