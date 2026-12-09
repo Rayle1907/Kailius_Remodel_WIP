@@ -1,0 +1,509 @@
+{
+  "skills": {
+    "angular-architect": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "9551fa29f1aace06a28e2f1e369eb611260a00525b64321eee632220675b489e",
+      "skillPath": "plugin/skills/angular-architect/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "api-designer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "1ea51c6f9b6c65d4f93446017bac769fa4d3ac3cdb1197195518caea2e10165d",
+      "skillPath": "plugin/skills/api-designer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "architecture-designer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "13db066cf4d145425ee975f67a085bd9553063b9a897c471c86ef5827d1c6f4e",
+      "skillPath": "plugin/skills/architecture-designer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "atlassian-mcp": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "be26245e43016a9442d98b3900851c44b899b9b7b9d37e156d35a1fe026e05e8",
+      "skillPath": "plugin/skills/atlassian-mcp/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "chaos-engineer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "e2074513f6738a64b2835b0f25b5e3cb3e8c03cfac30c92e2ae32b6dc4b3f70b",
+      "skillPath": "plugin/skills/chaos-engineer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "cli-developer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "fd3d9640c3d06117a36f2d6b29a22d8fa70e0cc9aca945af76aa228beb3a8299",
+      "skillPath": "plugin/skills/cli-developer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "cloud-architect": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "7f05af5aa7e7cfb153fe0335b066ce193e5314e32880cde29494367885814a55",
+      "skillPath": "plugin/skills/cloud-architect/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "code-documenter": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "150946b6b57ebad934f395d6c74fc4394074b0699cd205fc48262f0e1270d765",
+      "skillPath": "plugin/skills/code-documenter/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "code-reviewer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "3efa0872c654de5dff5d3bd422364a9a43d17539785e15a32f9362fc64bd285d",
+      "skillPath": "plugin/skills/code-reviewer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "cpp-pro": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "a13237593915428d8eaeaffed57e5b03f9dd047b438c7bede7952f398f7938e1",
+      "skillPath": "plugin/skills/cpp-pro/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "csharp-developer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "a25934b9b7efc22ce588e8ff67a60cca2c08f67f10f725e698a8c86284e14879",
+      "skillPath": "plugin/skills/csharp-developer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "database-optimizer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "aa04ba6c0a053df70f15bb30e088a5bf8d615f0d8dff9d36585c847681f03cd2",
+      "skillPath": "plugin/skills/database-optimizer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "debugging-wizard": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "99ad38c8c821a943afe977a543b620fdb4246ea982a7d9e6f6816dd8ee23e346",
+      "skillPath": "plugin/skills/debugging-wizard/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "devops-engineer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "cb731b6af2b12470a9c99aadc4f0588b6921f8431c99a23d9a1c7282e0ab37ef",
+      "skillPath": "plugin/skills/devops-engineer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "django-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "7bd23e54e4bd2ab9db082e466f2cf56b2fb2b39630065edad728a138064e5913",
+      "skillPath": "plugin/skills/django-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "django-storages-s3": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "9dfac450431e7ab10bf89fbc0200f9fab4d5f5eed4d9b8cec5568813d3985370",
+      "skillPath": "plugin/skills/django-storages-s3/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "dotnet-core-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "e0009870ba4c140f098f0192687839063cf5efd9a6f8f783ae385b1fe5beadf3",
+      "skillPath": "plugin/skills/dotnet-core-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "embedded-systems": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "0809ea4d16922c3f2db7759316badb0eb659cf587fe21d9ea0e717daaf701fe2",
+      "skillPath": "plugin/skills/embedded-systems/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "fastapi-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "49ff345b22b118d80071170ea3aaa7672cd759edf9a79280019f611e3760fdab",
+      "skillPath": "plugin/skills/fastapi-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "feature-forge": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "5bd9f95865e31259cfc37c242318f95950e23b4520d7bdab9832eabc4cd7f613",
+      "skillPath": "plugin/skills/feature-forge/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "fine-tuning-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "62083184872367e2bb6b3d2e6c8ac03c2bafcee74c24c35cdff901164df5585e",
+      "skillPath": "plugin/skills/fine-tuning-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "firebase-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "9270a6bbf04dc00ced31b3c6311aa13f063a12719ae1fd0e2fce12b25985d1b7",
+      "skillPath": "plugin/skills/firebase-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "flask-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "f40b175c15e99f6d972498b4c53be5a774b67346497a15b14d504e8c28ed0c94",
+      "skillPath": "plugin/skills/flask-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "flutter-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "57f7388fe88cfa626a61b5aaf6bec4dcd1815cacb360080d65cbebd045dfb348",
+      "skillPath": "plugin/skills/flutter-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "fullstack-guardian": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "269967425189416ab717d16a5fb05b296c5ef520f86f806aa4a6e54652b74a2a",
+      "skillPath": "plugin/skills/fullstack-guardian/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "game-developer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "8e0fb3e9081be02659854941fb639fcdc19ff820c15cea1cf44b8916841dffe8",
+      "skillPath": "plugin/skills/game-developer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "golang-pro": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "6abffdb670d2cd39ea0354c1c64d07907f91a5318dffa86839a080729a09bcf9",
+      "skillPath": "plugin/skills/golang-pro/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "graphql-architect": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "b5902ea04403989d6007a3877d5315828b3c11c684882edb0a9a85c8328617d4",
+      "skillPath": "plugin/skills/graphql-architect/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "java-architect": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "561bfc7d980a7a74ec3bb2a09080f670c9bc7991965f2ee0d4dc8d5e5fc939ab",
+      "skillPath": "plugin/skills/java-architect/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "javascript-pro": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "459f01046cc02d0f46c295fc6374227b0bd858e868fafd014a6f0d334a0a7357",
+      "skillPath": "plugin/skills/javascript-pro/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "kotlin-specialist": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "b86f1d8a359ffb686d87c562c58e87080aeb2b0955174d06ad7ae07fbe244d89",
+      "skillPath": "plugin/skills/kotlin-specialist/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "kubernetes-specialist": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "42f3fd2d0e153720668d2424b73e726493fcca4f991f0c9bf99a38514e90fae1",
+      "skillPath": "plugin/skills/kubernetes-specialist/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "laravel-specialist": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "5bacc1bd283933bfac24370008404feacce6f376eb52512a45ac371cf7115559",
+      "skillPath": "plugin/skills/laravel-specialist/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "legacy-modernizer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "8964949e7cd14c571006a520d699f9fb10b3228a99c5c73c9f203232d30d3789",
+      "skillPath": "plugin/skills/legacy-modernizer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "mcp-developer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "d92d51d7f948f4136cd6aa811b9ea18502256ac4cb5c531e01f2006cbf3da033",
+      "skillPath": "plugin/skills/mcp-developer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "microservices-architect": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "b58d1c04c978f236710c91dbcc387d67337d5fc5547073f977894effb9f8b324",
+      "skillPath": "plugin/skills/microservices-architect/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "ml-pipeline": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "e794138533f393d5b3d1a9e5ff69a9c9c2b6ca4e694ad7f1cdf7208c99f37ada",
+      "skillPath": "plugin/skills/ml-pipeline/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "monitoring-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "d51bd66f96b817c3d4011573b42861fbad1687095eca618472b66de8a49cca74",
+      "skillPath": "plugin/skills/monitoring-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "nestjs-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "868f0e6912e4472019c25500ab9da6f2826d6de2e3507585b9c1fdc87345e081",
+      "skillPath": "plugin/skills/nestjs-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "nextjs-developer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "732d79148fea92c7b849a5f14bb088b9dbefbba2f50c7ea5ce77f63f93346632",
+      "skillPath": "plugin/skills/nextjs-developer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "nuxt-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "afe370d9a9c8d39db690a1d3354c3f329da5cd57328d4641bf7500eceb80368b",
+      "skillPath": "plugin/skills/nuxt-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "pandas-pro": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "fafcdea9d5fa1af9f784d978cc432697c5607677757c3451b3447817eeafe75a",
+      "skillPath": "plugin/skills/pandas-pro/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "php-pro": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "75e9f9eb032533c27fbcc19fd84bdca91a6750b7879f3227a55920b3667708fa",
+      "skillPath": "plugin/skills/php-pro/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "playwright-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "3c5980317622050aa36f3474dfd188c431a7922bd9fe6cb76bb4bea8bc4cec2b",
+      "skillPath": "plugin/skills/playwright-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "playwright-recording-processor": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "13d48f92f3ac76a7ba45bcf3d6c93552ad55db75530ec1fdbe281bb1a32326dd",
+      "skillPath": "plugin/skills/playwright-recording-processor/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "postgres-pro": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "53dc031d9de570729ea5434a4a2145e5ad367991a50a9b3747e52098cb9480eb",
+      "skillPath": "plugin/skills/postgres-pro/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "prompt-engineer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "9dd4ee7ff67b52368e0cf0fa1073122d3583adc0aaffc4d5337a7820e1d39980",
+      "skillPath": "plugin/skills/prompt-engineer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "python-pro": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "0d790fa2c59772f1684749bda0c094c57032ad84edbcc854704ad17a1fb3f9bc",
+      "skillPath": "plugin/skills/python-pro/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "rag-architect": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "46794e3dd7da659bf47a538accdf3fd35165f6c40040b9964d47f95046c94dc0",
+      "skillPath": "plugin/skills/rag-architect/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "rails-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "0e39a21e03ebbd06aa8038286eaa43d39b8eb8f2f95aa128b0918640bbd43b22",
+      "skillPath": "plugin/skills/rails-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "react-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "c5c8da33d4fb7510e958243a551a431a9874290f981f32420e012b4908f502cd",
+      "skillPath": "plugin/skills/react-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "react-native-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "b201ebf7656ec4f16878a4294d19d33c551b5363f2c203cc61b91a35cfb9f954",
+      "skillPath": "plugin/skills/react-native-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "rust-engineer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "49bbbbce9ad879cbe7d7dc98156ef0f5fa35acb4a6ea8adf08ddde2cc095ee32",
+      "skillPath": "plugin/skills/rust-engineer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "salesforce-developer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "52fba1f27bf60a3ca24db73e4f00d3f72a4e805b2838328f3aa93db5a26ebc59",
+      "skillPath": "plugin/skills/salesforce-developer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "secure-code-guardian": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "4213ef4ccfa7377fe09138b6cbf675d5b5ce097a699564690571826e7ffee9f9",
+      "skillPath": "plugin/skills/secure-code-guardian/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "security-reviewer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "8a84642ff101eb279ac46fa1476ff1be9b1336d03005f02760d23cd9550a5e63",
+      "skillPath": "plugin/skills/security-reviewer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "shopify-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "37fbefaab0497f5738f5cdfb6faecb7c00a6f54c8bdedffe30cd7200743335a5",
+      "skillPath": "plugin/skills/shopify-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "spark-engineer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "b5be5f0c88328d20cffe1996d536cd119ef57146eec9d8235de756d81f156771",
+      "skillPath": "plugin/skills/spark-engineer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "spec-miner": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "37392b319f293dc204e1631f664d9825c07fd7dabf167c1a99d173b3081f88d0",
+      "skillPath": "plugin/skills/spec-miner/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "spring-boot-engineer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "011a08154445ca17edc2b82c9b6a87815f3db5a3c47479f41661accdcdef4483",
+      "skillPath": "plugin/skills/spring-boot-engineer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "sql-pro": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "13d19fc2883068fd814af8407c88af63b88e825578003aba62e3153d3e28ee3f",
+      "skillPath": "plugin/skills/sql-pro/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "sre-engineer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "f57b1266cdf5e199f78bdb7f50aa7a0495ada71bdeeac2e322630fefcf1ba09f",
+      "skillPath": "plugin/skills/sre-engineer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "swift-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "58e3e2470702bf85ac3d5a2fe9841ab6ae1cc2b622f1cd0b6c4c4cf4477288c2",
+      "skillPath": "plugin/skills/swift-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "terraform-engineer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "71dd08f79ec28df996bfa6a9ea24f0159963b32d82df59dfb118de9cd3d14919",
+      "skillPath": "plugin/skills/terraform-engineer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "test-master": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "102a698232cc0247adb0853e13e8b74339695d26fc1b560f3438b7d22e11a2e4",
+      "skillPath": "plugin/skills/test-master/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "the-fool": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "373c36726068d09a9e394499d7f8355235ee49c5c77ffa301b59531449dd2f0c",
+      "skillPath": "plugin/skills/the-fool/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "ticket-guard": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "8f7770fe3dd925b0847d670498520a83ccfdffc4a8fcab120165e7e48c56415e",
+      "skillPath": "plugin/skills/ticket-guard/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "typescript-pro": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "d5c7d03bf9a6c525cb5c168021a9cbea34f2566f2481c2f3723bee0c7daa788d",
+      "skillPath": "plugin/skills/typescript-pro/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "vue-expert": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "cf695b66454c6ee95d6a9a8f9dd5db86c0e3ca62d830c60952f318d9f78ddaaf",
+      "skillPath": "plugin/skills/vue-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "vue-expert-js": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "17d10c14f11ac69864e1add2c883a64975c74352949ba042652168d39ac2aeac",
+      "skillPath": "plugin/skills/vue-expert-js/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "websocket-engineer": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "609bec04340274286a0dcf98ef118139051c1ff3b1514f717ac5421f3437b389",
+      "skillPath": "plugin/skills/websocket-engineer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "wordpress-pro": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "dd519da3d314febba886cc0ebdb46db89892d2c8f9927b343a6b0e25f9ff7c34",
+      "skillPath": "plugin/skills/wordpress-pro/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
