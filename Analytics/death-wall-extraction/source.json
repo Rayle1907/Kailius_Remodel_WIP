@@ -1,0 +1,16 @@
+{
+  "query_end_utc_exclusive": "2026-12-09T00:00:00Z",
+  "client_versions": [
+    "0.3.5",
+    "1.0.0",
+    "1.0.1"
+  ],
+  "source": "2026-12-08 18.35 - Kailius Research Project - Events through 09-12-2026.csv",
+  "query_start_utc": "2026-11-01T00:00:00Z",
+  "catalogue": "segments-20261113-210226-7712005.json",
+  "raw_rows": 1091,
+  "last_observed_event_utc": "2026-12-07T23:05:52.7480000Z",
+  "first_observed_event_utc": "2026-11-14T06:47:42.2290000Z",
+  "environment": "production",
+  "query_window_source": "Previously supplied export query"
+}
