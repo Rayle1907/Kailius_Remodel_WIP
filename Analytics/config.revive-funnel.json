@@ -1,0 +1,10 @@
+{
+  "input_globs": ["raw/revive-funnel.csv"],
+  "catalogue_globs": ["catalogues/segments-20261113-210226-7712005.json"],
+  "environment": "production",
+  "extraction_start_utc": "2026-11-01T00:00:00Z",
+  "extraction_end_utc": "2026-12-05T00:00:00Z",
+  "output_dir": "processed/revive-source",
+  "expected_raw_rows": null,
+  "query_file": "revive_funnel_export.sql"
+}

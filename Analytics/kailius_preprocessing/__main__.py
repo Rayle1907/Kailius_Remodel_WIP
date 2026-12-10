@@ -2,6 +2,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .funnel import build_funnel
 from .pipeline import build, candidate_rows
 from .schema_contract import validate_contract
 
@@ -11,6 +12,10 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     batch = commands.add_parser("build")
     batch.add_argument("--config", required=True, type=Path)
+    funnel = commands.add_parser("funnel")
+    funnel.add_argument("--dataset", required=True, type=Path)
+    funnel.add_argument("--output", required=True, type=Path)
+    funnel.add_argument("--cohort-end")
     candidate = commands.add_parser("candidate")
     candidate.add_argument("--catalogue", required=True, type=Path)
     candidate.add_argument("--dataset", required=True, type=Path)
@@ -22,6 +27,8 @@ def main():
     try:
         if args.command == "build":
             print(json.dumps(build(args.config), indent=2))
+        elif args.command == "funnel":
+            print(json.dumps(build_funnel(args.dataset, args.output, args.cohort_end), indent=2))
         elif args.command == "candidate":
             candidate_rows(args.catalogue, args.dataset, args.output)
         else:
