@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 public sealed class ResearchSurveyResponse
 {
@@ -36,7 +37,7 @@ public sealed class ResearchSurveyResponse
 
     private readonly int?[] answers = new int?[ItemCount];
 
-    public string SurveyId { get; } = Guid.NewGuid().ToString("N");
+    public string SurveyId { get; }
     public string PlaythroughId { get; }
     public string SceneName { get; }
     public string OfferVariant { get; }
@@ -50,8 +51,9 @@ public sealed class ResearchSurveyResponse
     public bool Complete => AnsweredCount == ItemCount;
 
     public ResearchSurveyResponse(string playthroughId, string sceneName, string offerVariant, string experimentVersion,
-        string playerId = null, string runId = null, string gauntletSessionId = null)
+        string playerId = null, string runId = null, string gauntletSessionId = null, string surveyId = null)
     {
+        SurveyId = string.IsNullOrEmpty(surveyId) ? Guid.NewGuid().ToString("N") : surveyId;
         PlaythroughId = playthroughId;
         SceneName = sceneName;
         OfferVariant = offerVariant;
@@ -70,6 +72,66 @@ public sealed class ResearchSurveyResponse
         if (value.HasValue && (value.Value < -3 || value.Value > 3))
             throw new ArgumentOutOfRangeException(nameof(value));
         answers[index] = value;
+    }
+
+    internal string ToPersistentJson()
+    {
+        PersistentData data = new PersistentData
+        {
+            surveyId = SurveyId,
+            playthroughId = PlaythroughId,
+            sceneName = SceneName,
+            offerVariant = OfferVariant,
+            experimentVersion = ExperimentVersion,
+            playerId = PlayerId,
+            runId = RunId,
+            gauntletSessionId = GauntletSessionId,
+            answerValues = new int[ItemCount],
+            answered = new bool[ItemCount]
+        };
+        for (int index = 0; index < ItemCount; index++)
+        {
+            int? answer = answers[index];
+            data.answered[index] = answer.HasValue;
+            data.answerValues[index] = answer.GetValueOrDefault();
+        }
+        return JsonUtility.ToJson(data);
+    }
+
+    internal static ResearchSurveyResponse FromPersistentJson(string json)
+    {
+        PersistentData data = JsonUtility.FromJson<PersistentData>(json);
+        if (data == null || string.IsNullOrEmpty(data.surveyId) || string.IsNullOrEmpty(data.playthroughId)
+            || data.answerValues == null || data.answerValues.Length != ItemCount
+            || data.answered == null || data.answered.Length != ItemCount)
+        {
+            throw new FormatException("Pending survey response data is incomplete.");
+        }
+
+        ResearchSurveyResponse response = new ResearchSurveyResponse(data.playthroughId, data.sceneName,
+            data.offerVariant, data.experimentVersion, data.playerId, data.runId, data.gauntletSessionId, data.surveyId);
+        for (int index = 0; index < ItemCount; index++)
+        {
+            if (data.answered[index]) response.SetAnswer(index, data.answerValues[index]);
+        }
+        if (response.AnsweredCount == 0)
+            throw new FormatException("Pending survey response has no answers.");
+        return response;
+    }
+
+    [Serializable]
+    private sealed class PersistentData
+    {
+        public string surveyId;
+        public string playthroughId;
+        public string sceneName;
+        public string offerVariant;
+        public string experimentVersion;
+        public string playerId;
+        public string runId;
+        public string gauntletSessionId;
+        public int[] answerValues;
+        public bool[] answered;
     }
 
     internal void SuppressAnalytics() => AnalyticsSuppressed = true;

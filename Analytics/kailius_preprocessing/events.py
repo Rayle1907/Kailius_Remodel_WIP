@@ -38,6 +38,7 @@ ALIASES = {
     "PLATFORM": "platform", "CLIENT_VERSION": "client_version", "eventUUID": "event_id",
     "eventName": "event_name", "eventTimestamp": "event_timestamp", "userID": "sdk_user_id",
     "sessionID": "sdk_session_id", "clientVersion": "client_version",
+    "survey_completed": "survey_complete",
 }
 
 Event = dict[str, Any]

@@ -26,7 +26,7 @@ SURVEY_PARAMETERS = {
 SURVEY_SUBMISSION_PARAMETERS = {
     "survey_answered_count": "integer",
     "survey_pxi_answered_count": "integer",
-    "survey_complete": "boolean",
+    "survey_completed": "boolean",
 }
 EVENT_CLASSES = {
     "player_death": "PlayerDeathEvent",

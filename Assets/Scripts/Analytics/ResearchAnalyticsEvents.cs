@@ -67,6 +67,8 @@ internal sealed class ResearchTelemetryContext
 
 internal abstract class ResearchSurveyEvent : ResearchTelemetryEvent
 {
+    internal string SurveyId { get; }
+
     protected ResearchSurveyEvent(string eventName, ResearchSurveyResponse response)
         : this(eventName, response, ResearchTelemetryEvent.CaptureContext(
             response.OfferVariant, response.SceneName, response.PlaythroughId, response.RunId,
@@ -75,6 +77,7 @@ internal abstract class ResearchSurveyEvent : ResearchTelemetryEvent
     protected ResearchSurveyEvent(string eventName, ResearchSurveyResponse response,
         ResearchTelemetryContext context) : base(eventName, context)
     {
+        SurveyId = response.SurveyId;
         SetParameter("survey_id", response.SurveyId);
         SetParameter("survey_version", ResearchSurveyResponse.Version);
     }

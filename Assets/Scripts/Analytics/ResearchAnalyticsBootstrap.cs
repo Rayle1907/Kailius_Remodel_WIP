@@ -59,7 +59,27 @@ public sealed class ResearchAnalyticsBootstrap : MonoBehaviour
     private void OnApplicationQuit()
     {
         if (GauntletRunTracker.Instance != null) GauntletRunTracker.Instance.PrepareForShutdown();
+        FlushAnalytics();
         BeginShutdown();
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused) FlushAnalytics();
+    }
+
+    private static void FlushAnalytics()
+    {
+        if (!IsReady || !HasAnalyticsConsent || IsShuttingDown) return;
+        ResearchAnalytics.FlushPendingEvents();
+        try
+        {
+            AnalyticsService.Instance.Flush();
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning($"Research Analytics could not flush events: {exception.Message}");
+        }
     }
 
     private void Awake()
@@ -112,6 +132,7 @@ public sealed class ResearchAnalyticsBootstrap : MonoBehaviour
                     IsReady = true;
                     TrySendPendingDeletion();
                     ResearchAnalytics.FlushPendingEvents();
+                    ResearchSurvey.RetryPendingSubmission();
                     try
                     {
                         AnalyticsReady?.Invoke();

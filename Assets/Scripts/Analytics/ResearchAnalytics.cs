@@ -8,7 +8,7 @@ using UnityEngine;
 
 internal static class ResearchAnalytics
 {
-    private static readonly Queue<Unity.Services.Analytics.Event> pendingEvents = new Queue<Unity.Services.Analytics.Event>();
+    private static readonly Queue<PendingEvent> pendingEvents = new Queue<PendingEvent>();
 
     internal static int PendingEventCount => pendingEvents.Count;
     internal static Func<Unity.Services.Analytics.Event, bool> RecorderOverride { get; set; }
@@ -32,14 +32,28 @@ internal static class ResearchAnalytics
     public static bool RecordWallResetDone(WallResetDoneEvent analyticsEvent) => Record(analyticsEvent);
     public static bool RecordSurveyInvitationShown(SurveyInvitationShownEvent analyticsEvent) => RecordSurvey(analyticsEvent);
     public static bool RecordSurveyInvitationResolved(SurveyInvitationResolvedEvent analyticsEvent) => RecordSurvey(analyticsEvent);
-    public static bool RecordSurveySubmitted(SurveySubmittedEvent analyticsEvent) => RecordSurvey(analyticsEvent);
+    public static bool RecordSurveySubmitted(SurveySubmittedEvent analyticsEvent) =>
+        analyticsEvent != null && ResearchAnalyticsBootstrap.HasAnalyticsConsent
+        && Record(analyticsEvent, analyticsEvent.SurveyId);
 
     private static bool RecordSurvey(ResearchSurveyEvent analyticsEvent)
     {
         return ResearchAnalyticsBootstrap.HasAnalyticsConsent && Record(analyticsEvent);
     }
 
-    private static bool Record(Unity.Services.Analytics.Event analyticsEvent)
+    private sealed class PendingEvent
+    {
+        public readonly Unity.Services.Analytics.Event AnalyticsEvent;
+        public readonly string SurveyId;
+
+        public PendingEvent(Unity.Services.Analytics.Event analyticsEvent, string surveyId)
+        {
+            AnalyticsEvent = analyticsEvent;
+            SurveyId = surveyId;
+        }
+    }
+
+    private static bool Record(Unity.Services.Analytics.Event analyticsEvent, string surveyId = null)
     {
         if (analyticsEvent == null || ResearchAnalyticsBootstrap.IsShuttingDown
             || !ResearchAnalyticsBootstrap.HasAnalyticsConsent)
@@ -49,13 +63,17 @@ internal static class ResearchAnalytics
 
         if (!ResearchAnalyticsBootstrap.IsReady)
         {
-            pendingEvents.Enqueue(analyticsEvent);
+            pendingEvents.Enqueue(new PendingEvent(analyticsEvent, surveyId));
             return true;
         }
 
         if (!FlushPendingEvents() || !Send(analyticsEvent))
         {
-            pendingEvents.Enqueue(analyticsEvent);
+            pendingEvents.Enqueue(new PendingEvent(analyticsEvent, surveyId));
+        }
+        else if (!string.IsNullOrEmpty(surveyId))
+        {
+            ResearchSurvey.ClearPendingSubmission(surveyId);
         }
         return true;
     }
@@ -71,9 +89,11 @@ internal static class ResearchAnalytics
 
         while (pendingEvents.Count > 0)
         {
-            Unity.Services.Analytics.Event analyticsEvent = pendingEvents.Peek();
-            if (!Send(analyticsEvent)) return false;
+            PendingEvent pendingEvent = pendingEvents.Peek();
+            if (!Send(pendingEvent.AnalyticsEvent)) return false;
             pendingEvents.Dequeue();
+            if (!string.IsNullOrEmpty(pendingEvent.SurveyId))
+                ResearchSurvey.ClearPendingSubmission(pendingEvent.SurveyId);
         }
         return true;
     }

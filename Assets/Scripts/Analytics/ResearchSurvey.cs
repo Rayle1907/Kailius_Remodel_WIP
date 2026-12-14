@@ -7,6 +7,7 @@ public sealed class ResearchSurvey : MonoBehaviour
 {
     private const string EligibleKey = "research_survey_eligible_playthrough_v1";
     private const string SubmittedKey = "research_survey_submitted_playthrough_v1";
+    private const string PendingSubmissionKey = "research_survey_pending_submission_v1";
     private const string ClearInvitationKey = "research_survey_clear_invitation_playthrough_v1";
     private const string InvitationHistoryKey = "research_survey_invitation_history_v1";
     private const string FirstClearMilestone = "first_clear";
@@ -88,11 +89,56 @@ public sealed class ResearchSurvey : MonoBehaviour
             || !ResearchAnalyticsBootstrap.IsReady
             || response.AnalyticsSuppressed
             || PlayerPrefs.GetString(SubmittedKey) == response.PlaythroughId) return false;
+        PlayerPrefs.SetString(PendingSubmissionKey, response.ToPersistentJson());
+        PlayerPrefs.Save();
         if (!ResearchAnalytics.RecordSurveySubmitted(new SurveySubmittedEvent(response))) return false;
         PlayerPrefs.SetString(SubmittedKey, response.PlaythroughId);
         PlayerPrefs.Save();
         if (activeResponse == response) activeResponse = null;
         return true;
+    }
+
+    internal static void RetryPendingSubmission()
+    {
+        if (!PlayerPrefs.HasKey(PendingSubmissionKey) || !ResearchAnalyticsBootstrap.HasAnalyticsConsent
+            || ResearchAnalyticsBootstrap.IsShuttingDown || !ResearchAnalyticsBootstrap.IsReady)
+            return;
+
+        try
+        {
+            ResearchSurveyResponse response = ResearchSurveyResponse.FromPersistentJson(
+                PlayerPrefs.GetString(PendingSubmissionKey));
+            PlayerPrefs.SetString(SubmittedKey, response.PlaythroughId);
+            PlayerPrefs.Save();
+            ResearchAnalytics.RecordSurveySubmitted(new SurveySubmittedEvent(response));
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError($"Research Analytics could not restore a pending survey response: {exception}");
+            DiscardPendingSubmission();
+        }
+    }
+
+    internal static void ClearPendingSubmission(string surveyId)
+    {
+        if (!PlayerPrefs.HasKey(PendingSubmissionKey)) return;
+        try
+        {
+            ResearchSurveyResponse response = ResearchSurveyResponse.FromPersistentJson(
+                PlayerPrefs.GetString(PendingSubmissionKey));
+            if (response.SurveyId != surveyId) return;
+        }
+        catch (Exception)
+        {
+            return;
+        }
+        DiscardPendingSubmission();
+    }
+
+    internal static void DiscardPendingSubmission()
+    {
+        PlayerPrefs.DeleteKey(PendingSubmissionKey);
+        PlayerPrefs.Save();
     }
 
     public static bool ResolveInvitation(ResearchSurveyResponse response, bool accepted)
@@ -111,5 +157,6 @@ public sealed class ResearchSurvey : MonoBehaviour
     public static void SuppressPendingAnalytics()
     {
         if (activeResponse != null) activeResponse.SuppressAnalytics();
+        DiscardPendingSubmission();
     }
 }

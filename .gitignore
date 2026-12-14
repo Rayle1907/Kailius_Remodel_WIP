@@ -53,3 +53,7 @@ desktop.ini
 Assets/_Recovery/
 Assets/_Recovery.meta
 Assets/Resources.meta
+/Analytics/anaconda_projects/
+/output/
+/Analytics/20*.csv
+/Analytics/recovered-pxi-responses.csv

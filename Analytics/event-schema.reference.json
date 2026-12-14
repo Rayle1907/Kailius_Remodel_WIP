@@ -1094,7 +1094,7 @@
           "required": true
         },
         {
-          "name": "survey_complete",
+          "name": "survey_completed",
           "type": "boolean",
           "required": true
         },

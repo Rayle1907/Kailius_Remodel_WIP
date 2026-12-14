@@ -274,7 +274,7 @@
           "description": "True only when all 15 items are answered.",
           "required": true,
           "type": "boolean",
-          "name": "survey_complete"
+          "name": "survey_completed"
         }
       ],
       "name": "survey_submitted",
