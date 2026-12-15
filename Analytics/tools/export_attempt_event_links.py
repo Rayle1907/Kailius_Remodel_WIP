@@ -21,8 +21,12 @@ from typing import Any, Iterable
 
 
 DEFAULT_EXCLUDED_PLAYER_IDS = (
-    "5a9c4aaccfc542aab1dd65711e56db89",
     "5c2240ea181a4d28afd9b17132ab5a3d",
+    "d3a2c216cf134deda2dc8dce5af93833",
+    "b4140a45eca649499c7ff34db2836180",
+    "8954286cae5c4095b9a48d5e28fd12b5",
+    "cfe147e32244453bb804fad0ffc168d8",
+    "e2785af4e19d48389c953e37900d8347",
 )
 
 START_EVENT = "segment_attempt_started"

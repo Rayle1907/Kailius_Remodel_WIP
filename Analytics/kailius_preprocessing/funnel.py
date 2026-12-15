@@ -94,14 +94,41 @@ def _attempt_key(event):
     return tuple(event.get(k) for k in ("player_id", "run_id", "attempt_id"))
 
 
-def _death_link(shown, death_candidates):
-    if not shown or not all(_attempt_key(shown)):
+def _death_link(shown, death_candidates, player_events):
+    if not shown:
         return None, "missing_link_keys"
-    prior = [e for e in death_candidates.get(_attempt_key(shown), ()) if _before(e, shown)]
-    latest = [e for e in prior if not any(_before(e, other) for other in prior if other is not e)]
-    if len(latest) == 1:
-        return latest[0]["event_id"], "linked"
-    return None, "ambiguous" if prior else "no_matching_death"
+    key = _attempt_key(shown)
+    if all(key):
+        prior = [e for e in death_candidates.get(key, ()) if _before(e, shown)]
+        latest = [e for e in prior if not any(_before(e, other) for other in prior if other is not e)]
+        if len(latest) == 1:
+            return latest[0]["event_id"], "linked"
+        return None, "ambiguous" if prior else "no_matching_death"
+    if not all(shown.get(field) for field in ("player_id", "application_session_id", "run_id")):
+        return None, "missing_link_keys"
+    same_run = [
+        event for event in player_events
+        if event.get("application_session_id") == shown.get("application_session_id")
+        and event.get("run_id") == shown.get("run_id")
+    ]
+    prior_shows = [
+        event for event in same_run
+        if event.get("event_name") == REVIVE[0] and _before(event, shown)
+    ]
+    previous_show = next((
+        event for event in prior_shows
+        if not any(_before(event, other) for other in prior_shows if other is not event)
+    ), None)
+    candidates = [
+        event for event in same_run
+        if event.get("event_name") == "player_death"
+        and (event.get("offer_eligible") or "").lower() == "true"
+        and _before(event, shown)
+        and (previous_show is None or _before(previous_show, event))
+    ]
+    if len(candidates) == 1:
+        return candidates[0]["event_id"], "sequence_linked"
+    return None, "ambiguous" if candidates else "no_matching_death"
 
 
 def _reconstruct(events, start, end, coverage_end):
@@ -148,7 +175,7 @@ def _reconstruct(events, start, end, coverage_end):
         shown = by_id.get(journey.get("shown_event_id"))
         resolved = by_id.get(journey.get("resolved_event_id"))
         outcome = by_id.get(journey.get("outcome_event_id"))
-        death_id, link = _death_link(shown, candidates)
+        death_id, link = _death_link(shown, candidates, players.get(journey.get("player_id"), ()))
         if any(issue.startswith("conflicting_") for issue in journey["quality"].split(";")):
             death_id, link = None, "conflicting_journey"
         row = {field: journey.get(field) for field in OFFER_FIELDS}
